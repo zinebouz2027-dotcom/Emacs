@@ -42,6 +42,17 @@ découlent :
 Un réglage de phase 2 placé en phase 1 serait silencieusement écrasé.
 Le script `doom/test/run-equivalence.sh` détecte ce cas.
 
+## Scripts (Ubuntu)
+
+| Script | Rôle |
+|---|---|
+| `scripts/cloner.sh [dossier]` | Clone le dépôt (défaut : `~/Repos/Emacs`) et affiche la ligne `DOOMDIR` à ajouter. |
+| `scripts/mettre-a-jour.sh [dossier]` | Récupère les derniers commits (`git pull --rebase`). Les commits automatiques locaux sont conservés. Rien n'est poussé. |
+
+Après un clone, ajouter à `~/.bashrc` la ligne `export DOOMDIR="…/Emacs/doom"`
+puis lancer `doom sync`. Le dépôt doit rester à l'emplacement où il a été cloné,
+car `my-autocommit.el` le commite à chaque sauvegarde.
+
 ## Variable d'environnement `MY_ENV`
 
 | Valeur | Effet |
