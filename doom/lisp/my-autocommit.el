@@ -1,13 +1,16 @@
 ;;; my-autocommit.el --- Commit git à chaque sauvegarde -*- lexical-binding: t; -*-
 
 ;;; Commentary:
-;; À chaque sauvegarde d'un fichier situé dans un dépôt git, dont la racine est
-;; dans `my/autocommit-roots', tous les changements du dépôt sont ajoutés et
-;; commités localement. Le message liste les fichiers modifiés (statut court)
-;; puis le diff complet.
+;; À chaque sauvegarde d'un fichier situé sous `my/autocommit-roots', le dépôt
+;; git auquel appartient ce fichier est commité localement : tous ses
+;; changements sont ajoutés. Le message liste les fichiers modifiés (statut
+;; court) puis le diff complet.
 ;;
 ;; Aucun push n'est effectué. Pour désactiver : (remove-hook 'after-save-hook
 ;; #'my/autocommit-after-save).
+;;
+;; Traces : uniquement en mode debug, c'est-à-dire avec `emacs --debug-init'
+;; ou si `my/autocommit-debug' vaut t. En mode normal, le hook est silencieux.
 
 ;;; Code:
 
@@ -19,6 +22,20 @@
   "Dossiers dont les dépôts git sont commités à chaque sauvegarde.
 Les notes Org (OneDrive, GTD…) ne doivent PAS figurer ici.")
 
+(defvar my/autocommit-debug nil
+  "Si non nil, le hook écrit ses traces dans *Messages*.
+Les traces sont aussi activées par `emacs --debug-init'.")
+
+(defun my/autocommit--debug-p ()
+  "Non nil si le mode debug est actif."
+  (or my/autocommit-debug
+      (and (boundp 'init-file-debug) init-file-debug)))
+
+(defun my/autocommit--trace (fmt &rest args)
+  "Affiche une trace formatée avec FMT et ARGS, uniquement en mode debug."
+  (when (my/autocommit--debug-p)
+    (apply #'message (concat "[autocommit] " fmt) args)))
+
 (defun my/autocommit--git (root &rest args)
   "Lance git dans ROOT avec ARGS. Renvoie (CODE . SORTIE)."
   (with-temp-buffer
@@ -28,10 +45,16 @@ Les notes Org (OneDrive, GTD…) ne doivent PAS figurer ici.")
 (defun my/autocommit--racine (file)
   "Racine du dépôt git auquel appartient FILE, si FILE est sous `my/autocommit-roots'.
 C'est le dépôt git le plus proche de FILE, quel qu'il soit."
-  (when (cl-some (lambda (dir) (file-in-directory-p file dir))
-                 my/autocommit-roots)
+  (if (not (cl-some (lambda (dir) (file-in-directory-p file dir))
+                    my/autocommit-roots))
+      (progn
+        (my/autocommit--trace "ignoré, hors de my/autocommit-roots : %s" file)
+        nil)
     (let ((dir (locate-dominating-file (file-name-directory file) ".git")))
-      (when dir (expand-file-name dir)))))
+      (if dir
+          (expand-file-name dir)
+        (my/autocommit--trace "aucun dépôt git pour %s" file)
+        nil))))
 
 (defun my/autocommit-after-save ()
   "Commite tous les changements du dépôt du fichier sauvegardé."
@@ -39,10 +62,14 @@ C'est le dépôt git le plus proche de FILE, quel qu'il soit."
     (let* ((file (expand-file-name buffer-file-name))
            (root (my/autocommit--racine file)))
       (when root
-        (my/autocommit--git root "add" "-A")
+        (my/autocommit--trace "dépôt : %s" root)
+        (let ((add (my/autocommit--git root "add" "-A")))
+          (unless (zerop (car add))
+            (my/autocommit--trace "git add a échoué : %s" (string-trim (cdr add)))))
         (let ((statut (string-trim-right
                        (cdr (my/autocommit--git root "status" "--porcelain")))))
-          (unless (string-empty-p statut)
+          (if (string-empty-p statut)
+              (my/autocommit--trace "aucun changement à commiter")
             (let* ((nb (length (split-string statut "\n" t)))
                    (diff (cdr (my/autocommit--git root "diff" "--cached")))
                    (message-file (make-temp-file "autocommit-msg-")))
@@ -54,8 +81,10 @@ C'est le dépôt git le plus proche de FILE, quel qu'il soit."
                               (insert "Fichiers :\n" statut "\n\n")
                               (insert "Diff :\n" diff))
                     (let ((res (my/autocommit--git root "commit" "-q" "-F" message-file)))
-                      (unless (zerop (car res))
-                        (message "Autocommit échoué : %s" (string-trim (cdr res))))))
+                      (if (zerop (car res))
+                          (my/autocommit--trace "commit créé : %d fichier(s)" nb)
+                        (my/autocommit--trace "commit échoué : %s"
+                                              (string-trim (cdr res))))))
                 (delete-file message-file)))))))))
 
 (add-hook 'after-save-hook #'my/autocommit-after-save)
