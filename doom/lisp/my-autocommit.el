@@ -26,19 +26,12 @@ Les notes Org (OneDrive, GTD…) ne doivent PAS figurer ici.")
       (cons code (buffer-string)))))
 
 (defun my/autocommit--racine (file)
-  "Racine du dépôt de FILE, seulement si c'est le dépôt attendu.
-Le dépôt attendu est le dossier parent de la racine de configuration
-(par exemple ~/Repos/Emacs/ pour ~/Repos/Emacs/doom/). Si le dossier de
-configuration est copié hors d'un clone, ou si le dépôt git le plus proche
-est un autre dépôt (dotfiles…), rien n'est commité."
-  (let ((config (cl-find-if (lambda (dir) (file-in-directory-p file dir))
-                            my/autocommit-roots)))
-    (when config
-      (let* ((attendue (file-name-directory
-                        (directory-file-name (expand-file-name config))))
-             (trouvee (locate-dominating-file (file-name-directory file) ".git")))
-        (when (and trouvee (equal (expand-file-name trouvee) attendue))
-          (expand-file-name trouvee))))))
+  "Racine du dépôt git auquel appartient FILE, si FILE est sous `my/autocommit-roots'.
+C'est le dépôt git le plus proche de FILE, quel qu'il soit."
+  (when (cl-some (lambda (dir) (file-in-directory-p file dir))
+                 my/autocommit-roots)
+    (let ((dir (locate-dominating-file (file-name-directory file) ".git")))
+      (when dir (expand-file-name dir)))))
 
 (defun my/autocommit-after-save ()
   "Commite tous les changements du dépôt du fichier sauvegardé."
