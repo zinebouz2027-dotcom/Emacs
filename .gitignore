@@ -1,0 +1,13 @@
+# Fichiers générés par Emacs / Doom
+*.elc
+eln-cache/
+.local/
+auto-save-list/
+*~
+\#*\#
+.\#*
+
+# Bases et journaux générés localement
+*.db
+*.db-journal
+init.log
