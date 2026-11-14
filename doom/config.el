@@ -41,3 +41,4 @@
 (load! "lisp/my-org-late")     ; fichiers Org, org-drill, org-roam (écrase Doom)
 (load! "lisp/my-capture")      ; modèles de capture
 (load! "lisp/my-agenda-tag")   ; agenda à la volée pour un tag (M-p M-a)
+(load! "lisp/my-autocommit")   ; commit git automatique à chaque sauvegarde
