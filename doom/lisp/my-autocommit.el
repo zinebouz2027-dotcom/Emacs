@@ -1,10 +1,11 @@
 ;;; my-autocommit.el --- Commit git à chaque sauvegarde -*- lexical-binding: t; -*-
 
 ;;; Commentary:
-;; À chaque sauvegarde d'un fichier situé sous `my/autocommit-roots', le dépôt
-;; git auquel appartient ce fichier est commité localement : tous ses
-;; changements sont ajoutés. Le message liste les fichiers modifiés (statut
-;; court) puis le diff complet.
+;; À chaque sauvegarde d'un fichier appartenant à un dépôt git, ce dépôt est
+;; commité localement : tous ses changements sont ajoutés, quel que soit le
+;; type de fichier. Le message liste les fichiers modifiés (statut court) puis
+;; le diff complet. Pour limiter aux dossiers choisis, renseigner
+;; `my/autocommit-roots'.
 ;;
 ;; Aucun push n'est effectué. Pour désactiver : (remove-hook 'after-save-hook
 ;; #'my/autocommit-after-save).
@@ -17,10 +18,11 @@
 (require 'cl-lib)
 (require 'subr-x)
 
-(defvar my/autocommit-roots
-  (list (expand-file-name (or (bound-and-true-p doom-user-dir) "~/.config/doom/")))
-  "Dossiers dont les dépôts git sont commités à chaque sauvegarde.
-Les notes Org (OneDrive, GTD…) ne doivent PAS figurer ici.")
+(defvar my/autocommit-roots nil
+  "Dossiers limitant les commits automatiques.
+Si nil, tout fichier sauvegardé dans un dépôt git est commité, quel que soit
+son type. Si c'est une liste de dossiers, seuls les fichiers situés sous l'un
+d'eux sont commités.")
 
 (defvar my/autocommit-debug nil
   "Si non nil, le hook écrit ses traces dans *Messages*.
@@ -55,8 +57,9 @@ Les traces sont aussi activées par `emacs --debug-init'.")
 (defun my/autocommit--racine (file)
   "Racine du dépôt git auquel appartient FILE, si FILE est sous `my/autocommit-roots'.
 C'est le dépôt git le plus proche de FILE, quel qu'il soit."
-  (if (not (cl-some (lambda (dir) (file-in-directory-p file dir))
-                    my/autocommit-roots))
+  (if (and my/autocommit-roots
+           (not (cl-some (lambda (dir) (file-in-directory-p file dir))
+                         my/autocommit-roots)))
       (progn
         (my/autocommit--trace "ignoré, hors de my/autocommit-roots : %s" file)
         nil)
