@@ -1,0 +1,22 @@
+name: Tests de configuration
+
+# Lance les tests de placement des réglages à chaque push et à chaque pull request.
+on:
+  push:
+  pull_request:
+
+jobs:
+  phases:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Emacs
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q emacs-nox
+          emacs --version | head -1
+
+      - name: Tests automatiques (OK et KO)
+        run: doom/test/test-phases.sh
