@@ -31,10 +31,20 @@ Les traces sont aussi activées par `emacs --debug-init'.")
   (or my/autocommit-debug
       (and (boundp 'init-file-debug) init-file-debug)))
 
+(defvar my/autocommit-log-file
+  (expand-file-name "my-autocommit.log" (or (getenv "XDG_CACHE_HOME") "~/.cache"))
+  "Fichier où sont écrites les traces en mode debug.
+Écrit dans un fichier car `message-log-max' est nil dans la configuration.")
+
 (defun my/autocommit--trace (fmt &rest args)
-  "Affiche une trace formatée avec FMT et ARGS, uniquement en mode debug."
+  "Trace formatée avec FMT et ARGS, uniquement en mode debug.
+Écrite dans `my/autocommit-log-file' et affichée dans l'écho."
   (when (my/autocommit--debug-p)
-    (apply #'message (concat "[autocommit] " fmt) args)))
+    (let ((ligne (concat (format-time-string "%F %T") " [autocommit] "
+                         (apply #'format fmt args) "\n")))
+      (make-directory (file-name-directory my/autocommit-log-file) t)
+      (write-region ligne nil my/autocommit-log-file 'append 'silent)
+      (message "%s" (string-trim-right ligne)))))
 
 (defun my/autocommit--git (root &rest args)
   "Lance git dans ROOT avec ARGS. Renvoie (CODE . SORTIE)."
