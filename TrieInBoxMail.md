@@ -1,9 +1,11 @@
 Fait une fonction lisp qui manipule le buffer courant :
-* remplace les lignes commençant par '** TODO ' suivant le ou les mail(s) à la fin si
+* Modifie les lignes commençant par '** TODO ' suivant le ou les mail(s) à la fin si
 ** fabien.prestavoine@stago.com
 remplace TODO en next et efface le mail
 ** fabien.prestavoine@gmail.com ou fabien.p2027@gmail.com :
 remplace TODO en next et efface le mail
+** autre
+remplace suivant le fichier allTag.csv
 * Efface les lignes avec le patern
     "C1 - General",
     "Bonjour",
