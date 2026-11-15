@@ -40,3 +40,4 @@ les ':' ne doivent pas être doublé
 *** si erreur, indique clairement
 *** si ok, indique clairement
 *** Fait un résumé en début de cette section
+** Ajoute des traces, uniquement dans un mode debug, afin que je puisse t'aider à debogger
