@@ -3,8 +3,7 @@
 Tag;mail;type;
 Exemple
 @AgnesFRISCH;agnes.frisch@stago.com;personne;
-
-
+**
 * Objectif
 Fait une fonction lisp qui manipule le buffer courant :
 * Modifie les lignes commençant par '** TODO ' suivant le ou les mail(s) à la fin si
