@@ -39,7 +39,6 @@ les ':' ne doivent pas être doublé
 ** Ecrit à la fin du fichier les transformations dans une nouvelle section niveau org-mode appelé * Output
 *** si erreur, indique clairement
 *** si ok, indique clairement
-*** Fait un résumé en début de cette section
 ** Ajoute des traces, uniquement dans un mode debug, afin que je puisse t'aider à debogger
 dis moi comment lancer ce mode
 ** Test
