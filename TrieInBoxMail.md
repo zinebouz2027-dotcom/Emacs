@@ -6,14 +6,14 @@ Exemple
 **
 * Objectif
 Fait une fonction lisp qui manipule le buffer courant :
-* Modifie les lignes commençant par '** TODO ' suivant le ou les mail(s) à la fin si
-** fabien.prestavoine@stago.com
+** Modifie les lignes commençant par '** TODO ' suivant le ou les mail(s) à la fin si
+*** fabien.prestavoine@stago.com
 remplace TODO en next et efface le mail
-** fabien.prestavoine@gmail.com ou fabien.p2027@gmail.com :
+*** fabien.prestavoine@gmail.com ou fabien.p2027@gmail.com :
 remplace TODO en next et efface le mail
-** autre
+*** autre
 remplace suivant le fichier allTag.csv le mail par le Tag
-* Efface les lignes avec le patern
+** Efface les lignes avec le patern
     "C1 - General",
     "Bonjour",
     "Merci",
@@ -34,3 +34,4 @@ remplace suivant le fichier allTag.csv le mail par le Tag
     "^Subject",
     "^Cordialement",
     "^<.*@.*>",
+** ecrit les transformations dans un nouveau niveau org-mode appelé * INFO à la fin du fichier
