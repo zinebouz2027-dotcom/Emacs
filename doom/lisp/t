@@ -290,3 +290,12 @@
 @ZoeROBERT;zoe.robert@stago.com;personne;
 @P;;personnel;
 @T;;travail;
+@G1;;place;
+@G2;;place;
+@G3;;place;
+@G4;;place;
+@G5;;place;
+@Lodge;;place;
+@LeroyMerlin;;place;
+@FNAC;;place;
+@Achat;;action;
