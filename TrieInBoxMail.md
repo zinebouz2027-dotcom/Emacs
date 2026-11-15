@@ -41,3 +41,4 @@ les ':' ne doivent pas être doublé
 *** si ok, indique clairement
 *** Fait un résumé en début de cette section
 ** Ajoute des traces, uniquement dans un mode debug, afin que je puisse t'aider à debogger
+dis moi comment lancer ce mode
