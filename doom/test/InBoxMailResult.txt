@@ -1,0 +1,15 @@
+#+TODO: HABIT(h) TODO(t) WAITING(w) DELEGATED(e) TODELEGATE(o) NEXT(n) PROJET(p) DONE(d)
+#+STARTUP: overview
+#+title: Inbox
+#+STARTUP: overview indent nologdone nologrepeat nolognoteclock-out nologreschedule nologredeadline nologrefile
+#+filetags: @T
+* InboxMail :@DailyReview:@Mail:
+:PROPERTIES:
+:ID:       1123489a-136d-482a-b5b5-f59046e302c0
+:END:
+
+** NEXT JKJLKJLSKJKQLJD
+** DELEGATED jkjlkjlskjkqldsddjd1 @AbdelhalimBENJMILA
+** NEXT JKJLKJLSKJKQLJDÉ''("")'
+** DELEGATED JKJLKJLSKJKQLJDÀÇ(É_ÇÈ(É"-'ÇÉ&È'À&È'Ç_)) DDD@GMAIL.COM
+** DELEGATED jkjlkjlskjkqljd##("(###)") :@HJL:
