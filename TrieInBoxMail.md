@@ -8,9 +8,9 @@ Exemple
 Fait une fonction lisp qui manipule le buffer courant :
 ** Modifie les lignes commençant par '** TODO ' suivant le ou les mail(s) à la fin si
 *** Remplace les Mail avec le Tag suivant le fichier allTag.csv
-*** si Tag est vide
+**** si Tag est vide
 remplace TODO en NEXT et efface le mail
-*** Si Tag est non vide
+**** Si Tag est non vide
 remplace TODO en DELEGATED
 remplace suivant le fichier allTag.csv le mail par le Tag
 chaque tag est encadré par ':'
