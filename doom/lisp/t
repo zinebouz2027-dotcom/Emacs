@@ -288,8 +288,8 @@
 @ZinaROYES;zina.royes@stago.com;personne;
 @Zineb;zineb.ouazene@gmail.com;personne;
 @ZoeROBERT;zoe.robert@stago.com;personne;
-@P;;context;
-@T;;context;
+@P;;context;personnel
+@T;;context;travail
 @G1;;place;
 @G2;;place;
 @G3;;place;
