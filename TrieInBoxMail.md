@@ -7,7 +7,7 @@ Exemple
 * Objectif
 Fait une fonction lisp qui manipule le buffer courant :
 ** Modifie les lignes commençant par '** TODO ' suivant le ou les mail(s) à la fin si
-*** Remplace les Mail avec le Tag suivant le fichier allTag.csv
+*** Remplace les Mail avec le Tag suivant le fichier allTag.csv en séparant avec ':'
 **** si Tag est vide
 remplace TODO en NEXT et efface le mail
 **** Si Tag est non vide
