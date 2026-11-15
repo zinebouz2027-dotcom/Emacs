@@ -34,7 +34,7 @@ remplace suivant le fichier allTag.csv le mail par le Tag
     "^Subject",
     "^Cordialement",
     "^<.*@.*>",
-** ecrit à la fin du fichier les transformations dans un nouveau niveau org-mode appelé * INFO
+** ecrit à la fin du fichier les transformations dans une nouvelle section niveau org-mode appelé * INFO
 *** si erreur, indique clairement
 *** si ok, indique clairement
-*** Fait un résumé en début de ce niveau
+*** Fait un résumé en début de cette section
