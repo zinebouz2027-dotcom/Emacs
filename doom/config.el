@@ -141,8 +141,8 @@ STATUT vaut 'next si aucun tag, 'delegated sinon."
          (contacts (cdr split))
          ;; découpage supplémentaire sur ':' pour gérer mail1:mail2 / :tag1:tag2:
          (items    (delete "" (apply #'append
-                                     (mapcar (lambda (tok) (split-string tok ":"))
-                                             contacts))))
+                                       (mapcar (lambda (tok) (split-string tok ":"))
+                                               contacts))))
          (result-tags '()))
     (dolist (item items)
       (cond
