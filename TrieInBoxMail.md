@@ -8,10 +8,11 @@ Exemple
 Fait une fonction lisp qui manipule le buffer courant :
 ** Modifie les lignes commençant par '** TODO ' suivant le ou les mail(s) à la fin si
 *** fabien.prestavoine@stago.com
-remplace TODO en next et efface le mail
+remplace TODO en NEXT et efface le mail
 *** fabien.prestavoine@gmail.com ou fabien.p2027@gmail.com :
-remplace TODO en next et efface le mail
+remplace TODO en NEXT et efface le mail
 *** autre
+remplace TODO en DELEGATED et efface le mail
 remplace suivant le fichier allTag.csv le mail par le Tag
 chaque tag est encadré par ':'
 les ':' ne doivent pas être doublé
