@@ -13,7 +13,7 @@ remplace TODO en next et efface le mail
 remplace TODO en next et efface le mail
 *** autre
 remplace suivant le fichier allTag.csv le mail par le Tag
-chaque tag est encadré par :
+chaque tag est encadré par ':'
 les ':' ne doivent pas être doublé
 ** Efface les lignes avec le pattern
     "C1 - General",
