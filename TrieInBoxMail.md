@@ -1,13 +1,13 @@
 * Context
 ** allTag.csv constitué suivant le pattern
-Tag;mail;type;
+Tag;Mail;type;
 Exemple
 @AgnesFRISCH;agnes.frisch@stago.com;personne;
 **
 * Objectif
 Fait une fonction lisp qui manipule le buffer courant :
 ** Modifie les lignes commençant par '** TODO ' suivant le ou les mail(s) à la fin si
-***
+*** Remplace les Mail avec le Tag suivant le fichier allTag.csv
 *** fabien.prestavoine@stago.com
 remplace TODO en NEXT et efface le mail
 *** fabien.prestavoine@gmail.com ou fabien.p2027@gmail.com :
