@@ -12,7 +12,7 @@ remplace TODO en NEXT et efface le mail
 *** fabien.prestavoine@gmail.com ou fabien.p2027@gmail.com :
 remplace TODO en NEXT et efface le mail
 *** autre
-remplace TODO en DELEGATED et efface le mail
+remplace TODO en DELEGATED
 remplace suivant le fichier allTag.csv le mail par le Tag
 chaque tag est encadré par ':'
 les ':' ne doivent pas être doublé
