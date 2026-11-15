@@ -42,3 +42,8 @@ les ':' ne doivent pas être doublé
 *** Fait un résumé en début de cette section
 ** Ajoute des traces, uniquement dans un mode debug, afin que je puisse t'aider à debogger
 dis moi comment lancer ce mode
+** Test
+le fichier
+*** 'InBoxMail.txt' contient un exemple source
+*** 'InBoxMailResult.txt' contient le résultat attendu du fichier 'InBoxMail.txt'
+sauf pour '* Résumé' que je te laisse compléter
