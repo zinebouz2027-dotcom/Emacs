@@ -12,7 +12,7 @@ remplace TODO en next et efface le mail
 ** fabien.prestavoine@gmail.com ou fabien.p2027@gmail.com :
 remplace TODO en next et efface le mail
 ** autre
-remplace suivant le fichier allTag.csv
+remplace suivant le fichier allTag.csv le mail par le Tag
 * Efface les lignes avec le patern
     "C1 - General",
     "Bonjour",
