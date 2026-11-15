@@ -1,6 +1,6 @@
 * Context
 ** allTag.csv, localisé dans le répertoire de configuration de doom ./config/doom, constitué suivant le pattern
-Tag;Mail;type;
+Tag;Mail;Type;
 Exemple
 @AgnesFRISCH;agnes.frisch@stago.com;personne;
 **
