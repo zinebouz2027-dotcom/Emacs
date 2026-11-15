@@ -297,7 +297,7 @@
 @G5;;place;
 @Lodge;;place;
 @LeroyMerlin;;place;
-@FNAC;;place;
+@Fnac;;place;
 @Achat;;context;
 @10min
 @1234
@@ -326,14 +326,11 @@
 @CyrilPERDU
 @DailyReview;;context;
 @DanielBENJAMIN
-@Darek
 @Dermatologue
-@Detente
-@EAP
+@Detente;;context;
+@EAP;;context;
 @EdithBOURGUET
-@ESCARMANT
-@Fab
-@Famille
+@Famille;;context;
 @FlorenceCHAILLOU
 @FlorenceMANENQ
 @Fnac
