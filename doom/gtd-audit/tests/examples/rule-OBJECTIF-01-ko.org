@@ -3,3 +3,5 @@
 * PROJET P
 ** OBJECTIF
 ** TODO Action
+* AREA Développement professionnel / influence stratégique
+** OBJECTIF
