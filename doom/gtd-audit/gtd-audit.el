@@ -288,3 +288,6 @@ parmi AREA, PROJET, OBJECTIF."
 
 (provide 'gtd-audit)
 ;;; gtd-audit.el ends here
+(after! org
+  (load! "gtd-audit")
+  (my-gtd-audit-global-setup))
