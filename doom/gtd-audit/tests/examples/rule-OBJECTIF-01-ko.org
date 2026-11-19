@@ -6,9 +6,6 @@
 #+title: MesProjets
 #+filetags: @T
 
-* PROJET P
-** OBJECTIF
-** TODO Action
 * AREA Développement professionnel / influence stratégique
 ** OBJECTIF
 ** PROJET [#C] Augmenter ma visibilité avec mon role auprès de l'IT :PaulPIERSSON:
