@@ -52,38 +52,38 @@
 
 ;;;; Corps des modèles
 (defconst my/capture-modele-xgz
-  (concat "* NEXT %U%?PointPerso [[id:bc779ee3-63b1-4f1a-9db9-f8d066926970][XGZ]]  :@DailyReview:\n"
+  (concat "* TOREVIEW %U%?PointPerso [[id:bc779ee3-63b1-4f1a-9db9-f8d066926970][XGZ]]\n"
           my/capture--tiroir-id "\n"
           "** "))
 (defconst my/capture-modele-hjl
-  (concat "* NEXT %U%?PointPerso [[id:72df85a1-b2f6-43ca-acf0-a25c31cce360][HJL]]  :@DailyReview:\n"
+  (concat "* TOREVIEW %U%?PointPerso [[id:72df85a1-b2f6-43ca-acf0-a25c31cce360][HJL]]\n"
           my/capture--tiroir-id "\n"
           "** "))
 (defconst my/capture-modele-nsf
-  (concat "* NEXT %U%?PointPerso [[id:6cb8ce92-adae-46d9-90cd-7896e60963c7][NSF]]  :@DailyReview:\n"
+  (concat "* TOREVIEW %U%?PointPerso [[id:6cb8ce92-adae-46d9-90cd-7896e60963c7][NSF]]\n"
           my/capture--tiroir-id "\n"
           "** "))
 (defconst my/capture-modele-csn
-  (concat "* NEXT %U%?PointPerso [[id:f9d6d0cf-ed47-46bf-b6ea-f634a788fbc8][CSN]]  :@DailyReview:\n"
+  (concat "* TOREVIEW %U%?PointPerso [[id:f9d6d0cf-ed47-46bf-b6ea-f634a788fbc8][CSN]]\n"
           my/capture--tiroir-id "\n"
           "** "))
 (defconst my/capture-modele-dvl
-  (concat "* NEXT %U%?PointPerso [[id:de17ea6c-8950-4837-bdae-4737d1d3f8ad][DominiqueVITAL]] :@DailyReview:\n"
+  (concat "* TOREVIEW %U%?PointPerso [[id:de17ea6c-8950-4837-bdae-4737d1d3f8ad][DominiqueVITAL]]\n"
           my/capture--tiroir-id "\n"
           "** "))
 (defconst my/capture-modele-evx
-  (concat "* NEXT %U%?PointPerso [[id:b5224679-8841-4e4a-af12-b172df91dca3][EmmanuelVIEUX]] :@DailyReview:\n"
+  (concat "* TOREVIEW %U%?PointPerso [[id:b5224679-8841-4e4a-af12-b172df91dca3][EmmanuelVIEUX]]\n"
           my/capture--tiroir-id "\n"
           "** "))
 
 (defconst my/capture-modele-point
-  (concat "* NEXT %U%? :@DailyReview:\n"
+  (concat "* TOREVIEW %U%? \n"
           my/capture--tiroir-id "\n"
           my/capture--preparation-reunion
           "**  \n"))                    ; (sic) deux espaces après « ** »
 
 (defconst my/capture-modele-point-futur
-  (concat "* NEXT %U%? :@DailyReview:\n"
+  (concat "* TOREVIEW %U%? \n"
           my/capture--tiroir-id "\n"
           my/capture--preparation-reunion
           "** \n"))                     ; (sic) un seul espace après « ** »

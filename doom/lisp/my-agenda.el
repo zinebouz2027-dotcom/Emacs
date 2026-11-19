@@ -104,19 +104,21 @@ Si nil, seules les actions datées d'aujourd'hui ou du passé le sont.")
           (t 'sans-date))))
 
 (defun my/agenda-skip-actions-futures ()
-  "Fonction de saut : masque les actions de projet qui ne sont pas encore dues.
-Une action est gardée si son SCHEDULED ou sa DEADLINE est aujourd'hui ou
-passé ; sans aucune date, elle suit `my/agenda-actions-sans-date'.
-Les entrées PROJET elles-mêmes ne sont jamais sautées ici."
-  (when (member (org-get-todo-state) my/agenda--etats-actions)
-    (unless (pcase (my/agenda--etat-action)
-              ('due t)
-              ('futur nil)
-              ('sans-date my/agenda-actions-sans-date))
+  "Fonction de saut : masque ce qui n’est pas encore dû.
+Action de projet : gardée si son SCHEDULED ou sa DEADLINE est
+aujourd’hui ou passé ; sans date, elle suit `my/agenda-actions-sans-date’.
+PROJET : masqué si toutes ses actions sont datées dans le futur."
+  (let ((state (org-get-todo-state)))
+    (when (or (and (equal state "PROJET")
+                   (eq (my/agenda--bilan-projet) 'futur))
+              (and (member state my/agenda--etats-actions)
+                   (not (pcase (my/agenda--etat-action)
+                          ('due t)
+                          ('futur nil)
+                          ('sans-date my/agenda-actions-sans-date)))))
       (save-excursion (or (outline-next-heading) (point-max))))))
 
 ;;;; Projets : couleur selon l'état de leurs actions
-
 (defface my/agenda-projet-actif '((t :inherit success))
   "PROJET ayant une action due (aujourd'hui ou en retard) ou sans date.")
 (defface my/agenda-projet-futur '((t :inherit shadow))
@@ -217,8 +219,7 @@ Seules comptent les actions dont ce PROJET est le parent le plus proche
          nil)
 
         ("ew" "Weekly review"
-         (,(my/agenda--bloc "&+@DailyReview")
-          ,(my/agenda--bloc "&+@WeeklyReview")
+         (,(my/agenda--bloc "&+TOREVIEW")
           ,(my/agenda--bloc "&+@ATrier")
           ;; Priorité D, ni planifié ni échéance
           (tags-todo "+PRIORITY=\"D\"&-SCHEDULED={.+}&-DEADLINE={.+}")
