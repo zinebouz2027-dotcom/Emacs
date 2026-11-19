@@ -2,5 +2,4 @@
 
 * PROJET P
 ** OBJECTIF
-dd
 ** TODO Action
