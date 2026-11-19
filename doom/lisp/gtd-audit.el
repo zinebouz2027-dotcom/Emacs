@@ -1,297 +1,291 @@
-;;; gtd-audit.el --- Audit GTD à chaque sauvegarde org-mode  -*- lexical-binding: t; -*-
+;;; gtd-audit.el --- Audit d'intégrité GTD pour Org mode (ReglesAuditGTD) -*- lexical-binding: t; -*-
 
 ;;; Commentary:
-;; Implémente ReglesAuditGTD.
-;; Doom : copier dans ~/.doom.d/ puis dans config.el :
-;;   (after! org (load! "gtd-audit"))
+;; Exécuté à chaque sauvegarde d'un buffer Org (after-save-hook local).
+;; Règles : voir ReglesAuditGTD-Code.md.
+;;
+;; Installation Doom (config.el) :
+;;   (load! "gtd-audit")            ; ou (require 'gtd-audit) si dans le load-path
+;;   (my-gtd-audit-global-setup)
+;;
+;; Commandes :
+;;   M-x my-gtd-audit-buffer     audit manuel du buffer courant
+;;   M-x my-display-all-tag      affiche my-variable-all-tag
+;;   M-x my-gtd-reload-all-tag   force la relecture de allTag.csv
 
 ;;; Code:
 
 (require 'org)
-(require 'grep)
+(require 'cl-lib)
+(require 'subr-x)
 
-;;;; ------------------------------------------------------------------
-;;;; Entrée : allTag.csv
-;;;; ------------------------------------------------------------------
+;;;; Paramètres
+
+(defgroup my-gtd-audit nil "Audit GTD Org mode." :group 'org)
+
+(defcustom my-gtd-all-tag-file "allTag.csv"
+  "Fichier des tags, relatif à `org-directory' (ou chemin absolu)."
+  :type 'string)
+
+(defcustom my-gtd-audit-keywords
+  '("AREA" "PROJET" "OBJECTIF" "NEXT" "TODO" "WAITING" "DELEGATED"
+    "TODELEGATE" "SOMEDAY" "HABIT" "TOREVIEW" "DONE")
+  "TodoKeyword GTD. L'audit ne tourne que si le buffer en définit au moins un
+parmi AREA, PROJET, OBJECTIF."
+  :type '(repeat string))
+
+(defcustom my-gtd-audit-display-buffer t
+  "Si non nil, affiche le buffer *Audit GTD* quand des erreurs sont trouvées."
+  :type 'boolean)
+
+;;;; Table des tags
 
 (defvar my-variable-all-tag nil
-  "Liste des tags connus : éléments (TAG MAIL TYPETAG).")
+  "Liste des tags lus dans allTag.csv. Chaque élément : (TAG MAIL TYPETAG).")
 
 (defvar my-gtd--all-tag-mtime nil
-  "Date de modification de allTag.csv au dernier chargement.")
+  "Date de modification de allTag.csv lors du dernier chargement.")
 
-(defun my-gtd--all-tag-file ()
-  (expand-file-name "allTag.csv" org-directory))
+(defun my-gtd--all-tag-path ()
+  (expand-file-name my-gtd-all-tag-file org-directory))
 
-(defun my-load-all-tag ()
-  "Charge allTag.csv (Tag;mail;TypeTag;) dans `my-variable-all-tag'."
+(defun my-gtd-reload-all-tag ()
+  "Relit allTag.csv et reconstruit `my-variable-all-tag'."
   (interactive)
-  (let ((file (my-gtd--all-tag-file)) res)
+  (let ((file (my-gtd--all-tag-path)) result)
     (if (not (file-readable-p file))
-        (message "Audit GTD : %s introuvable" file)
+        (progn (setq my-variable-all-tag nil my-gtd--all-tag-mtime nil)
+               (message "[Audit GTD] Fichier introuvable : %s" file))
       (with-temp-buffer
-        (let ((coding-system-for-read 'utf-8-dos))
-          (insert-file-contents file))
-        (dolist (line (split-string (buffer-string) "\n" t))
-          (let* ((f (mapcar (lambda (x)
-                              (string-trim
-                               (replace-regexp-in-string "[﻿\"]" "" x)))
-                            (split-string line ";")))
-                 (tag (nth 0 f)))
-            (when (and tag (not (string-empty-p tag))
-                       (not (string= (downcase tag) "tag")))
-              (push (list tag (or (nth 1 f) "") (downcase (or (nth 2 f) "")))
-                    res)))))
-      (setq my-variable-all-tag (nreverse res)
+        (insert-file-contents file)
+        (dolist (line (split-string (buffer-string) "[\r\n]+" t))
+          (let* ((f (mapcar #'string-trim (split-string line ";")))
+                 (tag (nth 0 f)) (mail (or (nth 1 f) "")) (type (downcase (or (nth 2 f) ""))))
+            (unless (or (string-empty-p tag)
+                        (string-prefix-p "#" tag)
+                        (string= (downcase tag) "tag")) ; ligne d'en-tête
+              (push (list tag mail type) result)))))
+      (setq my-variable-all-tag (nreverse result)
             my-gtd--all-tag-mtime (file-attribute-modification-time
                                    (file-attributes file))))
     my-variable-all-tag))
 
-(defun my-gtd--ensure-tags ()
+(defun my-gtd--ensure-all-tag ()
   "Recharge allTag.csv s'il a changé depuis le dernier chargement."
-  (let* ((file (my-gtd--all-tag-file))
-         (mt (and (file-exists-p file)
-                  (file-attribute-modification-time (file-attributes file)))))
-    (when (or (null my-variable-all-tag)
-              (and mt (not (equal mt my-gtd--all-tag-mtime))))
-      (my-load-all-tag))))
+  (let* ((file (my-gtd--all-tag-path))
+         (mtime (and (file-exists-p file)
+                     (file-attribute-modification-time (file-attributes file)))))
+    (when (or (null my-variable-all-tag) (not (equal mtime my-gtd--all-tag-mtime)))
+      (my-gtd-reload-all-tag))))
 
 (defun my-display-all-tag ()
-  "Affiche `my-variable-all-tag' dans un tableau org."
+  "Affiche `my-variable-all-tag' dans un buffer Org."
   (interactive)
-  (my-gtd--ensure-tags)
-  (with-current-buffer (get-buffer-create "*GTD All Tags*")
+  (my-gtd--ensure-all-tag)
+  (with-current-buffer (get-buffer-create "*All Tags GTD*")
     (let ((inhibit-read-only t))
       (erase-buffer)
+      (insert (format "#+TITLE: Tags GTD (%s)\n\n" (my-gtd--all-tag-path)))
       (insert "| Tag | Mail | TypeTag |\n|-\n")
       (dolist (e my-variable-all-tag)
         (insert (format "| %s | %s | %s |\n" (nth 0 e) (nth 1 e) (nth 2 e))))
       (org-mode)
       (goto-char (point-min))
-      (org-table-align))
+      (when (re-search-forward "^|" nil t) (org-table-align))
+      (goto-char (point-min)))
     (pop-to-buffer (current-buffer))))
 
-;;;; ------------------------------------------------------------------
-;;;; Définitions normatives des tags
-;;;; ------------------------------------------------------------------
+;;;; Classification des tags
 
-(defun my-gtd--normalize-tag (tag)
-  "Normalise TAG : sans propriétés, sans BOM/guillemets/:, sans @, minuscules."
-  (let ((s (substring-no-properties (format "%s" tag))))
-    (setq s (replace-regexp-in-string "[﻿\"' \t\r\n:]" "" s))
-    (when (string-prefix-p "@" s) (setq s (substring s 1)))
-    (downcase s)))
-
-(defun my-gtd--strip-at (tag)
-  (if (string-prefix-p "@" tag) (substring tag 1) tag))
+(defun my-gtd--strip-at (tag) (string-remove-prefix "@" tag))
 
 (defun my-gtd--tag-entry (tag)
-  "Entrée de la ListeTag correspondant à TAG, avec ou sans @ (RULE-TAG-01)."
-  (let ((bare (my-gtd--normalize-tag tag)))
-    (seq-find (lambda (e)
-                (string= (my-gtd--normalize-tag
-                          (if (consp e) (car e) e))
-                         bare))
-              my-variable-all-tag)))
+  "Entrée exacte de TAG dans `my-variable-all-tag'."
+  (assoc tag my-variable-all-tag))
 
-(defun my-gtd-debug-entry ()
-  "Diagnostic : affiche les tags de l'entrée et leur correspondance CSV."
-  (interactive)
-  (my-gtd--ensure-tags)
-  (message "%d tags chargés | %s"
-           (length my-variable-all-tag)
-           (mapconcat (lambda (tg)
-                        (format "%S -> %S" tg (my-gtd--tag-entry tg)))
-                      (org-get-tags nil t) " ; ")))
+(defun my-gtd--tag-defined-p (tag)
+  "RULE-TAG-01 : TAG défini avec ou sans @."
+  (let ((bare (my-gtd--strip-at tag)))
+    (cl-some (lambda (e) (string= (my-gtd--strip-at (car e)) bare))
+             my-variable-all-tag)))
 
 (defun my-gtd--tag-type (tag)
+  "Retourne le type normatif de TAG : acteur, contributeur, place, temps, context ou nil."
   (let ((e (my-gtd--tag-entry tag)))
-    (and (consp e) (downcase (or (nth 2 e) "")))))
+    (cond
+     ((and e (string= (nth 2 e) "personne") (string-prefix-p "@" tag)) 'acteur)
+     ((and e (string= (nth 2 e) "personne")) 'contributeur)
+     (e (intern (nth 2 e)))
+     ;; tag sans @ correspondant à une personne @X => TagContributeur
+     ((let ((p (my-gtd--tag-entry (concat "@" tag))))
+        (and p (string= (nth 2 p) "personne")))
+      'contributeur))))
 
-(defun my-gtd-tag-acteur-p (tag)
-  "TagActeur : TypeTag = personne, écrit avec @."
-  (and (string-prefix-p "@" tag)
-       (equal (my-gtd--tag-type tag) "personne")))
+;;;; Utilitaires Org
 
-(defun my-gtd-tag-contributeur-p (tag)
-  "TagContributeur : TypeTag = personne, écrit sans @."
-  (and (not (string-prefix-p "@" tag))
-       (equal (my-gtd--tag-type tag) "personne")))
+(defun my-gtd--kw () (org-get-todo-state))
 
-(defun my-gtd-tag-localisation-p (tag) (equal (my-gtd--tag-type tag) "place"))
-(defun my-gtd-tag-temps-p (tag)        (equal (my-gtd--tag-type tag) "temps"))
-(defun my-gtd-tag-context-p (tag)      (equal (my-gtd--tag-type tag) "context"))
-
-;;;; ------------------------------------------------------------------
-;;;; Outils sur les entrées
-;;;; ------------------------------------------------------------------
-
-(defvar my-gtd--violations nil)
-
-(defun my-gtd--report (rule fmt &rest args)
-  (push (list (line-number-at-pos) rule (apply #'format fmt args))
-        my-gtd--violations))
-
-(defun my-gtd--has-scheduled () (org-entry-get nil "SCHEDULED"))
-(defun my-gtd--has-deadline ()  (org-entry-get nil "DEADLINE"))
-(defun my-gtd--has-planning ()
-  (or (my-gtd--has-scheduled) (my-gtd--has-deadline)))
-
-(defun my-gtd--under-toreview-p ()
-  "Non-nil si l'entrée ou un de ses ancêtres est TOREVIEW (RULE-TOREVIEW-02)."
+(defun my-gtd--children ()
+  "Positions des enfants directs du titre courant."
   (save-excursion
-    (org-back-to-heading t)
-    (catch 'found
-      (while t
-        (when (equal (org-get-todo-state) "TOREVIEW") (throw 'found t))
-        (unless (org-up-heading-safe) (throw 'found nil))))))
-
-(defun my-gtd--children-states ()
-  "États TODO des enfants directs, dans l'ordre."
-  (save-excursion
-    (org-back-to-heading t)
     (let (res)
       (when (org-goto-first-child)
-        (push (org-get-todo-state) res)
-        (while (org-get-next-sibling)
-          (push (org-get-todo-state) res)))
+        (push (point) res)
+        (while (org-get-next-sibling) (push (point) res)))
       (nreverse res))))
 
-(defun my-gtd--descendant-states ()
-  "États TODO de tous les descendants."
+(defun my-gtd--descendants ()
+  "Positions de tous les descendants du titre courant."
+  (save-excursion
+    (let ((lvl (org-current-level)) (end (save-excursion (org-end-of-subtree t t))) res)
+      (outline-next-heading)
+      (while (and (< (point) end) (not (eobp)) (> (org-current-level) lvl))
+        (push (point) res)
+        (outline-next-heading))
+      (nreverse res))))
+
+(defun my-gtd--kw-at (pos) (save-excursion (goto-char pos) (my-gtd--kw)))
+
+(defun my-gtd--under-toreview-p ()
+  "Vrai si le titre courant ou un ancêtre est TOREVIEW."
+  (save-excursion
+    (or (equal (my-gtd--kw) "TOREVIEW")
+        (cl-loop while (org-up-heading-safe)
+                 thereis (equal (my-gtd--kw) "TOREVIEW")))))
+
+(defun my-gtd--body-text ()
+  "Texte du corps de la section (hors planning, drawers, sous-titres)."
   (save-excursion
     (org-back-to-heading t)
-    (let ((end (save-excursion (org-end-of-subtree t t) (point)))
-          res)
-      (while (and (outline-next-heading) (< (point) end))
-        (push (org-get-todo-state) res))
-      res)))
+    (let ((end (save-excursion (outline-next-heading) (point))))
+      (org-end-of-meta-data t)
+      (if (>= (point) end) ""
+        (string-trim (buffer-substring-no-properties (point) end))))))
 
-(defun my-gtd--body-has-text-p ()
-  "Non-nil si le corps de la section contient du texte (hors planning/tiroirs).
-Analyse ligne à ligne, sans dépendre de `org-end-of-meta-data'."
-  (save-excursion
-    (org-back-to-heading t)
-    (let ((end (save-excursion (outline-next-heading) (point)))
-          (in-drawer nil)
-          (found nil))
-      (forward-line 1)
-      (while (and (not found) (< (point) end))
-        (let ((line (string-trim (buffer-substring-no-properties
-                                  (line-beginning-position) (line-end-position)))))
-          (cond
-           (in-drawer (when (string-match-p "\\`:END:\\'" line) (setq in-drawer nil)))
-           ((string-empty-p line))
-           ((string-match-p "\\`:[A-Za-z0-9_-]+:\\'" line) (setq in-drawer t))
-           ((string-match-p "\\`\\(SCHEDULED\\|DEADLINE\\|CLOSED\\):" line))
-           (t (setq found t))))
-        (forward-line 1))
-      found)))
+(defun my-gtd--scheduled () (org-entry-get nil "SCHEDULED"))
+(defun my-gtd--deadline () (org-entry-get nil "DEADLINE"))
+(defun my-gtd--has-sched-or-dl () (or (my-gtd--scheduled) (my-gtd--deadline)))
 
-;;;; ------------------------------------------------------------------
 ;;;; Règles
-;;;; ------------------------------------------------------------------
 
-(defun my-gtd--check-unique-first-objectif (rule kw)
-  "RULE-AREA-01 / RULE-PROJECT-01."
-  (let* ((children (my-gtd--children-states))
-         (n (seq-count (lambda (s) (equal s "OBJECTIF")) children)))
-    (cond ((= n 0) (my-gtd--report rule "%s sans OBJECTIF" kw))
-          ((> n 1) (my-gtd--report rule "%s avec %d OBJECTIF (un seul attendu)" kw n))
-          ((not (equal (car children) "OBJECTIF"))
-           (my-gtd--report rule "%s : l'OBJECTIF doit être le premier point" kw)))))
+(defvar my-gtd--errors nil)
 
-(defun my-gtd--check-acteur (rule kw)
-  "RULE-WAITING-01 / RULE-DELEGATED-01 / RULE-TODELEGATE-01."
-  (let ((n (seq-count #'my-gtd-tag-acteur-p (org-get-tags nil t))))
+(defun my-gtd--err (rule fmt &rest args)
+  (push (list rule (line-number-at-pos (line-beginning-position))
+              (org-get-heading t t t t) (apply #'format fmt args))
+        my-gtd--errors))
+
+(defun my-gtd--check-first-objectif (rule)
+  "AREA-01 / PROJECT-01 : un unique OBJECTIF, premier enfant."
+  (let* ((kids (my-gtd--children))
+         (n (cl-count-if (lambda (p) (equal (my-gtd--kw-at p) "OBJECTIF")) kids)))
+    (cond ((= n 0) (my-gtd--err rule "aucun OBJECTIF"))
+          ((> n 1) (my-gtd--err rule "%d OBJECTIF (un seul attendu)" n))
+          ((not (equal (my-gtd--kw-at (car kids)) "OBJECTIF"))
+           (my-gtd--err rule "l'OBJECTIF n'est pas le premier point")))))
+
+(defun my-gtd--check-acteur (rule)
+  "WAITING/DELEGATED/TODELEGATE-01 : exactement un TagActeur."
+  (let ((n (cl-count 'acteur (mapcar #'my-gtd--tag-type (org-get-tags nil t)))))
     (unless (= n 1)
-      (my-gtd--report rule "%s doit avoir exactement un TagActeur (%d trouvé)" kw n))))
+      (my-gtd--err rule "%d TagActeur (exactement 1 attendu)" n))))
 
-(defun my-gtd--check-tags ()
-  "RULE-TAG-01."
-  (dolist (tag (org-get-tags nil t))
-    (unless (my-gtd--tag-entry tag)
-      (my-gtd--report "RULE-TAG-01" "Tag :%s: absent de allTag.csv" tag))))
-
-(defun my-gtd--check-entry ()
-  "Applique toutes les règles à l'entrée courante."
-  (unless (my-gtd--under-toreview-p)  ; RULE-TOREVIEW-01/02
-    (let ((kw (org-get-todo-state)))
-      (my-gtd--check-tags)
+(defun my-gtd--audit-entry ()
+  "Applique les règles au titre courant."
+  (unless (my-gtd--under-toreview-p)          ; RULE-TOREVIEW-01/02
+    (let ((kw (my-gtd--kw)))
+      ;; RULE-TAG-01
+      (dolist (tag (org-get-tags nil t))
+        (unless (my-gtd--tag-defined-p tag)
+          (my-gtd--err "RULE-TAG-01" "tag :%s: absent de allTag.csv" tag)))
       (pcase kw
-        ("AREA"
-         (my-gtd--check-unique-first-objectif "RULE-AREA-01" kw))
-        ("OBJECTIF"
-         (unless (my-gtd--body-has-text-p)
-           (my-gtd--report "RULE-OBJECTIF-01" "OBJECTIF sans texte dans le corps"))
-         (when (my-gtd--has-planning)
-           (my-gtd--report "RULE-OBJECTIF-02" "OBJECTIF avec SCHEDULED/DEADLINE"))
-         (when (seq-some #'identity (my-gtd--descendant-states))
-           (my-gtd--report "RULE-OBJECTIF-03" "OBJECTIF contenant un TodoKeyword")))
+        ("AREA" (my-gtd--check-first-objectif "RULE-AREA-01"))
         ("PROJET"
-         (my-gtd--check-unique-first-objectif "RULE-PROJECT-01" kw)
-         (when (member "AREA" (my-gtd--descendant-states))
-           (my-gtd--report "RULE-PROJECT-03" "PROJET contenant une AREA"))
-         (let ((others (seq-remove (lambda (s) (equal s "OBJECTIF"))
-                                   (seq-filter #'identity (my-gtd--children-states)))))
-           (when (and others (seq-every-p (lambda (s) (equal s "HABIT")) others))
-             (my-gtd--report "RULE-HABIT-02" "PROJET ne contenant que des HABIT"))))
+         (my-gtd--check-first-objectif "RULE-PROJECT-01")
+         (let ((desc (mapcar #'my-gtd--kw-at (my-gtd--descendants))))
+           (when (member "AREA" desc)
+             (my-gtd--err "RULE-PROJECT-03" "un PROJET contient une AREA"))
+           (let ((actions (delete nil (remove "OBJECTIF" desc))))
+             (when (and actions (cl-every (lambda (k) (equal k "HABIT")) actions))
+               (my-gtd--err "RULE-HABIT-02" "le PROJET ne contient que des HABIT")))))
+        ("OBJECTIF"
+         (when (string-empty-p (my-gtd--body-text))
+           (my-gtd--err "RULE-OBJECTIF-01" "corps vide"))
+         (when (my-gtd--has-sched-or-dl)
+           (my-gtd--err "RULE-OBJECTIF-02" "SCHEDULED/DEADLINE interdit"))
+         (when (cl-some #'my-gtd--kw-at (my-gtd--descendants))
+           (my-gtd--err "RULE-OBJECTIF-03" "contient un TodoKeyword")))
         ("NEXT"
-         (unless (my-gtd--has-planning)
-           (my-gtd--report "RULE-NEXT-01" "NEXT sans SCHEDULED ni DEADLINE")))
+         (unless (my-gtd--has-sched-or-dl)
+           (my-gtd--err "RULE-NEXT-01" "SCHEDULED ou DEADLINE obligatoire")))
         ("TODO"
-         (when (my-gtd--has-planning)
-           (my-gtd--report "RULE-TODO-02" "TODO avec SCHEDULED/DEADLINE")))
+         (when (my-gtd--has-sched-or-dl)
+           (my-gtd--err "RULE-TODO-02" "SCHEDULED/DEADLINE interdit")))
         ((or "WAITING" "DELEGATED" "TODELEGATE")
-         (my-gtd--check-acteur (format "RULE-%s-01" kw) kw)
-         (unless (my-gtd--has-planning)
-           (my-gtd--report (format "RULE-%s-02" kw) "%s sans SCHEDULED ni DEADLINE" kw)))
+         (my-gtd--check-acteur (format "RULE-%s-01" kw))
+         (unless (my-gtd--has-sched-or-dl)
+           (my-gtd--err (format "RULE-%s-02" kw) "SCHEDULED ou DEADLINE obligatoire")))
         ("SOMEDAY"
-         (when (my-gtd--has-planning)
-           (my-gtd--report "RULE-SOMEDAY-01" "SOMEDAY avec SCHEDULED/DEADLINE")))
+         (when (my-gtd--has-sched-or-dl)
+           (my-gtd--err "RULE-SOMEDAY-01" "SCHEDULED/DEADLINE interdit")))
         ("HABIT"
-         (let ((s (my-gtd--has-scheduled)))
-           (unless (and s (string-match-p "\\+[0-9]" s))
-             (my-gtd--report "RULE-HABIT-01"
-                             "HABIT sans SCHEDULED répétitif (ex. <2026-11-20 ven. +1w>)"))))))))
+         (let ((s (my-gtd--scheduled)))
+           (unless (and s (string-match-p "\\+[0-9]+[hdwmy]" s))
+             (my-gtd--err "RULE-HABIT-01" "SCHEDULED avec répétition '+' obligatoire"))))))))
 
-;;;; ------------------------------------------------------------------
-;;;; Lancement
-;;;; ------------------------------------------------------------------
+;;;; Points d'entrée
+
+(defun my-gtd-audit-applicable-p ()
+  (and (derived-mode-p 'org-mode)
+       (cl-intersection '("AREA" "PROJET" "OBJECTIF") org-todo-keywords-1
+                         :test #'string=)))
+
+(defun my-gtd-audit-collect ()
+  "Audite le buffer courant. Retourne la liste (RULE LIGNE TITRE MESSAGE)."
+  (my-gtd--ensure-all-tag)
+  (setq my-gtd--errors nil)
+  (org-with-wide-buffer
+   (org-map-entries #'my-gtd--audit-entry nil nil))
+  (reverse my-gtd--errors))
+
+(defun my-gtd--report (errors file)
+  (with-current-buffer (get-buffer-create "*Audit GTD*")
+    (let ((inhibit-read-only t))
+      (erase-buffer)
+      (insert (format "#+TITLE: Audit GTD — %s\n\n" (file-name-nondirectory file)))
+      (insert "| Règle | Ligne | Titre | Problème |\n|-\n")
+      (dolist (e errors)
+        (insert (format "| %s | [[file:%s::%d][%d]] | %s | %s |\n"
+                        (nth 0 e) file (nth 1 e) (nth 1 e)
+                        (replace-regexp-in-string "|" "/" (nth 2 e)) (nth 3 e))))
+      (org-mode)
+      (goto-char (point-min))
+      (when (re-search-forward "^|" nil t) (org-table-align))
+      (goto-char (point-min)))
+    (display-buffer (current-buffer))))
 
 (defun my-gtd-audit-buffer ()
-  "Audite le buffer org courant et affiche les violations dans *Audit GTD*."
+  "Audite le buffer courant et affiche le résultat."
   (interactive)
-  (my-gtd--ensure-tags)
-  (setq my-gtd--violations nil)
-  (let ((file (or (buffer-file-name) (buffer-name))))
-    (org-with-wide-buffer
-     (org-map-entries #'my-gtd--check-entry nil 'file))
-    (let ((v (sort my-gtd--violations (lambda (a b) (< (car a) (car b))))))
-      (if (null v)
-          (progn (when-let ((w (get-buffer-window "*Audit GTD*")))
-                   (quit-window nil w))
-                 (message "Audit GTD : OK"))
-        (with-current-buffer (get-buffer-create "*Audit GTD*")
-          (let ((inhibit-read-only t))
-            (erase-buffer)
-            (insert (format "Audit GTD — %s — %d violation(s)\n\n"
-                            (file-name-nondirectory file) (length v)))
-            (dolist (x v)
-              (insert (format "%s:%d: [%s] %s\n" file (nth 0 x) (nth 1 x) (nth 2 x))))
-            (grep-mode)
-            (goto-char (point-min)))
-          (display-buffer (current-buffer)))
-        (message "Audit GTD : %d violation(s)" (length v))))))
+  (let ((errors (my-gtd-audit-collect)))
+    (if (null errors)
+        (message "[Audit GTD] OK — aucune erreur")
+      (message "[Audit GTD] %d erreur(s) — voir *Audit GTD*" (length errors))
+      (when (and my-gtd-audit-display-buffer (not noninteractive))
+        (my-gtd--report errors (or buffer-file-name (buffer-name)))))
+    errors))
 
-(defun my-gtd--after-save ()
-  (when (derived-mode-p 'org-mode)
-    (my-gtd-audit-buffer)))
+(defun my-gtd-audit--after-save ()
+  (when (my-gtd-audit-applicable-p)
+    (condition-case err (my-gtd-audit-buffer)
+      (error (message "[Audit GTD] erreur interne : %S" err)))))
 
 (defun my-gtd-audit-setup ()
-  (add-hook 'after-save-hook #'my-gtd--after-save nil t))
+  "À placer dans `org-mode-hook' : audit à chaque sauvegarde."
+  (add-hook 'after-save-hook #'my-gtd-audit--after-save nil t))
 
-(add-hook 'org-mode-hook #'my-gtd-audit-setup)
+(defun my-gtd-audit-global-setup ()
+  (add-hook 'org-mode-hook #'my-gtd-audit-setup))
 
 (provide 'gtd-audit)
 ;;; gtd-audit.el ends here
