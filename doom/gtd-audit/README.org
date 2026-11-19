@@ -1,0 +1,17 @@
+#+TITLE: Audit GTD (ReglesAuditGTD)
+* Installation Doom
+Copier =gtd-audit.el= dans =~/.doom.d/= (ou =~/.config/doom/=) puis dans =config.el= :
+#+begin_src emacs-lisp
+(after! org
+  (load! "gtd-audit")
+  (my-gtd-audit-global-setup))
+#+end_src
+* Commandes
+- =M-x my-gtd-audit-buffer= : audit manuel
+- =M-x my-display-all-tag= : affiche =my-variable-all-tag=
+- =M-x my-gtd-reload-all-tag= : relit =allTag.csv= (rechargé aussi automatiquement s'il change)
+* Tests
+#+begin_src sh
+./tests/run-tests.sh            # ou ./tests/run-tests.sh /chemin/vers/emacs
+#+end_src
+=rule-<ID>-ok.org= : aucune erreur attendue ; =rule-<ID>-ko.org= : erreur =RULE-<ID>= attendue.

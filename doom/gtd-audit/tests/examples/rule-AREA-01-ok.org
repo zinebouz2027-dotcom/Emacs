@@ -1,0 +1,6 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+
+* AREA Santé au travail
+** OBJECTIF Résultat attendu
+Décrire le résultat visé.
+** TODO Lire le décret

@@ -1,0 +1,11 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+
+* PROJET Hors area
+** OBJECTIF Résultat attendu
+Décrire le résultat visé.
+* AREA A
+** OBJECTIF Résultat attendu
+Décrire le résultat visé.
+** PROJET Dans area
+*** OBJECTIF O
+Texte.
