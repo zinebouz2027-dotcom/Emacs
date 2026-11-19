@@ -238,7 +238,7 @@ parmi AREA, PROJET, OBJECTIF."
 (defun my-gtd-audit-applicable-p ()
   (and (derived-mode-p 'org-mode)
        (cl-intersection '("AREA" "PROJET" "OBJECTIF") org-todo-keywords-1
-                        :test #'string=)))
+                         :test #'string=)))
 
 (defun my-gtd-audit-collect ()
   "Audite le buffer courant. Retourne la liste (RULE LIGNE TITRE MESSAGE)."
