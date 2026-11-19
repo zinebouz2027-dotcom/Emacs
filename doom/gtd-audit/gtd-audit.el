@@ -91,7 +91,7 @@ parmi AREA, PROJET, OBJECTIF."
         (insert (format "| %s | %s | %s |\n" (nth 0 e) (nth 1 e) (nth 2 e))))
       (org-mode)
       (goto-char (point-min))
-      (org-table-next-field) (org-table-align)
+      (when (re-search-forward "^|" nil t) (org-table-align))
       (goto-char (point-min)))
     (pop-to-buffer (current-buffer))))
 
@@ -238,7 +238,7 @@ parmi AREA, PROJET, OBJECTIF."
 (defun my-gtd-audit-applicable-p ()
   (and (derived-mode-p 'org-mode)
        (cl-intersection '("AREA" "PROJET" "OBJECTIF") org-todo-keywords-1
-                         :test #'string=)))
+                        :test #'string=)))
 
 (defun my-gtd-audit-collect ()
   "Audite le buffer courant. Retourne la liste (RULE LIGNE TITRE MESSAGE)."
@@ -259,7 +259,8 @@ parmi AREA, PROJET, OBJECTIF."
                         (nth 0 e) file (nth 1 e) (nth 1 e)
                         (replace-regexp-in-string "|" "/" (nth 2 e)) (nth 3 e))))
       (org-mode)
-      (goto-char (point-min)) (org-table-next-field) (org-table-align)
+      (goto-char (point-min))
+      (when (re-search-forward "^|" nil t) (org-table-align))
       (goto-char (point-min)))
     (display-buffer (current-buffer))))
 
