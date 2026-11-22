@@ -36,8 +36,7 @@ les ':' ne doivent pas être doublé
     "^Subject",
     "^Cordialement",
     "^<.*@.*>",
-    "🟡 C1"
-    ""
+    "🟡 C1".
 ** Ecrit à la fin du fichier les transformations dans une nouvelle section niveau org-mode appelé * Output
 *** si erreur, indique clairement
 *** si ok, indique clairement
