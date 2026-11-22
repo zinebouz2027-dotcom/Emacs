@@ -1,0 +1,35 @@
+#+TODO: HABIT(h) TODO(t) WAITING(w) DELEGATED(e) TODELEGATE(o) NEXT(n) PROJET(p) DONE(d)
+#+STARTUP: overview
+#+title: Inbox
+#+STARTUP: overview indent nologdone nologrepeat nolognoteclock-out nologreschedule nologredeadline nologrefile
+#+filetags: @T
+* InboxMail :@DailyReview:@Mail:
+:PROPERTIES:
+:ID:       1123489a-136d-482a-b5b5-f59046e302c0
+:END:
+
+
+** NEXT jkjlkjlskjkqljd
+** DELEGATED jkjlkjlskjkqldsddjd1 :@AbdelhalimBENJMILA:
+** NEXT jkjlkjlskjkqljdé''("")'
+** NEXT jkjlkjlskjkqljdàç(é_çè(é"-'çé&è'à&è'ç_)) ddd@gmail.com
+** DELEGATED jkjlkjlskjkqljd##("(###)") :@HJL:
+
+* Output
+** Résumé
+Statut : OK — traitement terminé sans erreur.
+- Buffer :  test1
+- Lignes « ** TODO » transformées : 5 (DELEGATED : 2, NEXT : 3)
+- Mails remplacés par un tag : 2
+- Mails effacés (tag vide dans allTag.csv) : 2
+- Mails absents de allTag.csv (conservés) : 1
+- Lignes supprimées : 0
+- Avertissements : 0
+- Erreurs : 0
+
+** Changements
+- L.11 : « ** TODO jkjlkjlskjkqljd fabien.prestavoine@stago.com » → « ** NEXT jkjlkjlskjkqljd » [tag vide pour fabien.prestavoine@stago.com → mail effacé]
+- L.12 : « ** TODO jkjlkjlskjkqldsddjd1 abdelhalim.benjmila@stago.com » → « ** DELEGATED jkjlkjlskjkqldsddjd1 :@AbdelhalimBENJMILA: » [abdelhalim.benjmila@stago.com → :@AbdelhalimBENJMILA:]
+- L.13 : « ** TODO jkjlkjlskjkqljdé''("")' » → « ** NEXT jkjlkjlskjkqljdé''("")' » [aucun mail en fin de ligne]
+- L.14 : « ** TODO jkjlkjlskjkqljdàç(é_çè(é"-'çé&è'à&è'ç_)) ddd@gmail.com » → « ** NEXT jkjlkjlskjkqljdàç(é_çè(é"-'çé&è'à&è'ç_)) ddd@gmail.com » [ddd@gmail.com absent de allTag.csv → mail conservé]
+- L.15 : « ** TODO jkjlkjlskjkqljd##("(###)") heni.jalel@stago.com;fabien.prestavoine@stago.com » → « ** DELEGATED jkjlkjlskjkqljd##("(###)") :@HJL: » [heni.jalel@stago.com → :@HJL: ; tag vide pour fabien.prestavoine@stago.com → mail effacé]
