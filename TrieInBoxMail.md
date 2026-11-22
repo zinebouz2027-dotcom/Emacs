@@ -51,8 +51,6 @@ EXTERNAL email: Do not click on links or attachments unless you recognize the
 sender and know the content is safe.
 ** Apres
 *** TODO XXX
-
-
 ** Ecrit à la fin du fichier les transformations dans une nouvelle section niveau org-mode appelé * Output
 *** si erreur, indique clairement
 *** si ok, indique clairement
