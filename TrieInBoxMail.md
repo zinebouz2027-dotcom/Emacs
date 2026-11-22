@@ -43,6 +43,7 @@ les ':' ne doivent pas être doublé
 ** Apprès avoir effacer les lignes
 *** Lorsque Body est vide contient uniquement
 effacer la ligne Body et la ligne du dessus pour avoir un corps vide. Exemple
+"
 ** Avant
 *** TODO XXX
 **** https://outlook.office365.com/owa/?ItemID=AAMkAGFhYzUxNThhLTg3ZjQtNDljNy05ZTMwLTY4MjU0NjIwYzJjZQBGAAAAAABsHakZB8o3QLCFlUzvQxQQBwAHZ7TIQsknQrEGplOCsXH8AALfGERzAAAHZ7TIQsknQrEGplOCsXH8AArHDTWHAAA%3D&exvsurl=1&viewmodel=ReadMessageItem
@@ -51,6 +52,7 @@ EXTERNAL email: Do not click on links or attachments unless you recognize the
 sender and know the content is safe.
 ** Apres
 *** TODO XXX
+"
 ** Ecrit à la fin du fichier les transformations dans une nouvelle section niveau org-mode appelé * Output
 *** si erreur, indique clairement
 *** si ok, indique clairement
