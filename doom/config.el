@@ -43,3 +43,4 @@
 (load! "lisp/my-agenda-tag")   ; agenda à la volée pour un tag (M-p M-a)
 (load! "lisp/my-autocommit")   ; commit git automatique à chaque sauvegarde
 (load! "lisp/gtd-audit")
+(load! "lisp/inbox-mail")   ; nettoyage des inbox
