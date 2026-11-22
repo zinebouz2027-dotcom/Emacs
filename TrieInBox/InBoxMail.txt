@@ -1,0 +1,113 @@
+#+TODO: HABIT(h) TODO(t) WAITING(w) DELEGATED(e) TODELEGATE(o) NEXT(n) PROJET(p) DONE(d)
+#+STARTUP: overview
+#+title: Inbox
+#+STARTUP: overview indent nologdone nologrepeat nolognoteclock-out nologreschedule nologredeadline nologrefile
+#+filetags: @T
+* InboxMail :@DailyReview:@Mail:
+:PROPERTIES:
+:ID:       1123489a-136d-482a-b5b5-f59046e302c0
+:END:
+
+** TODO jkjlkjlskjkqljd fabien.prestavoine@stago.com
+** TODO jkjlkjlskjkqldsddjd1 abdelhalim.benjmila@stago.com
+** TODO jkjlkjlskjkqljdé''("")'
+** TODO jkjlkjlskjkqljdàç(é_çè(é"-'çé&è'à&è'ç_)) ddd@gmail.com
+** TODO jkjlkjlskjkqljd##("(###)") heni.jalel@stago.com;fabien.prestavoine@stago.com
+#+TODO: HABIT(h) TODO(t) WAITING(w) DELEGATED(e) TODELEGATE(o) NEXT(n) PROJET(p) DONE(d)
+#+STARTUP: overview
+#+title: Inbox
+#+STARTUP: overview indent nologdone nologrepeat nolognoteclock-out nologreschedule nologredeadline nologrefile
+#+filetags: @T
+** TODO MailSujet=Fwd: Vos heures de massage vous fabien.prestavoine@stago.com
+*** https://outlook.office365.com/owa/?ItemID=AAMkAGFhYzUxNThhLTg3ZjQtNDljNy05ZTMwLTY4MjU0NjIwYzJjZQBGAAAAAABsHakZB8o3QLCFlUzvQxQQBwAHZ7TIQsknQrEGplOCsXH8AALfGERzAAAHZ7TIQsknQrEGplOCsXH8AAq0g31WAAA%3D&exvsurl=1&viewmodel=ReadMessageItem
+*** Body
+EXTERNAL email: Do not click on links or attachments unless you recognize the
+sender and know the content is safe.
+
+
+---------- Forwarded message ---------
+From: ☀️ Massage Concept Paris <paris@envoi.massage-concept.fr>
+Date: Tue 17 Nov 2026 at 06:47
+Subject: Vos heures de massage vous attendent dès le 20 novembre
+To: <fabien.prestavoine@gmail.com>
+
+
+
+Votre forfait est prolongé : il vous reste 13 h 15 de massage, jusqu’au 30 mai
+2027. ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏ ͏
+
+[https://bchihcec.r.bh.d.sendibt3.com/tr/op/IUfJ8u5yrzEL1ZbFIFLqh1B0IeqWEcEfzSpWoWyCUxz7sCx95NTIfOz1zaifSutO3p-2HoeqisFOYmCZfKwf4kF5-JLE4PyPrfAYVwWTSxbboAtC1qUEZV5-6yK9uk6VOk7XzfDjg2FjhCX_IAVVeKwWOr1ws22IgstxUclvoHgqcKs-II-ttq5JHEI_JeUhEXZleQBMFDzpR9HhvaoF5_EENnlU1axVFoourtW9]
+
+Massage Concept Paris
+[https://bchihcec.r.bh.d.sendibt3.com/im/12787242/3d0feda1b0d314ffe9f199146203af35bdb3287704b42201b2b5d395f2f0be2a.png?e=2UIEPQ8UG1N5s9k5KPihxgo2PrxVldi-I9DPiHoDSDzzDs57EOnrKE--RNaTMITzT2VBA5izhZ0XnPD6o7jsfj71VtIeuH6WCF_rIiKB8qSarnySNVN9GjksXX5DhRKS9p-pNHlRSWtiT5nr1OkJVFzodD2Ly_wk-UInacg_wBgVXRusqJUDftgxQOsE0cmeV20LRf6UaLnl7ZlbTBE1WWvBIJcOo7ndki3T7JLvzreTnUn1b_yhCH5lAtpDzTA075SLaFMQ9GfH-0QDqPDXfImmbW7y]
+Votre forfait
+Vos heures vous attendent
+
+Bonjour Fabien,
+
+Vous nous manquez ! À partir du vendredi 20 novembre, Massage Concept Paris vous
+accueille de nouveau au 15 rue de la Grande Truanderie
+[https://urldefense.com/v3/__https://www.google.com/maps/search/15**Arue*de*la*Grande*Truanderie?entry=gmail&source=g__;wqArKysr!!HpjksTURcA!0PZShspMqoo3uBhwibz33HwikKaNZsjw3PRgYnLk-39A23KjhyNcKY3504mBLTU6pCsKbp8MHfkadDFCaUtYBzQ6vTssmfr1$],
+à deux pas de Châtelet-Les Halles, 7 jours sur 7, de 11 h à 21 h.
+
+13 h 15
+de massage sur votre forfait
+
+Prolongé de la durée de la fermeture du salon : il est valable jusqu’au 30 mai
+2027.
+
+Accéder à mon espace
+[https://urldefense.com/v3/__https://bchihcec.r.bh.d.sendibt3.com/tr/cl/MhCWEmcx-A4UmrUZi1MRvOB4Xfe_A25dV9CN6ZbbAGJzC0pjIJ9_jG4KokSKvZnaf6Y5df-cCd3lappaiK66mQ8odttLP1HnMfvvZ_6fRQw9gyzST5QaWWH7cTTIUv4-ax5lt8p1rtNhMyTxoovaNcbsQao8JLt3Ramwa-ux48lfva7IOQFfeFn5ckbVHeSjjBm_6NF-5cNtzY3R2Y8Gnuo9VbK4qSxEKHC4sGugBYhL5u_WhVlFfo5zKOfQfRHc188UPReQo_WDhP69g2ixMTZs3H8qvqQMyruQ6KvrVIcysTsA0DQ__;!!HpjksTURcA!0PZShspMqoo3uBhwibz33HwikKaNZsjw3PRgYnLk-39A23KjhyNcKY3504mBLTU6pCsKbp8MHfkadDFCaUtYBzQ6ve2Qql1y$]
+
+Dans votre nouvel espace client, vous gérez vos heures comme vous le souhaitez :
+
+✓réserver vos massages, sur les durées de votre choix ;✓offrir une carte cadeau
+à un proche, réglée avec vos heures ;✓partager vos heures avec les bénéficiaires
+de votre choix.
+
+Et c’est aussi là que se met en place le parrainage, une nouveauté très
+attendue :
+
+Nouveau
+Le parrainage est là !
+
+15 minutes offertes pour vous et pour votre filleul.
+
+Inviter mes proches
+[https://urldefense.com/v3/__https://bchihcec.r.bh.d.sendibt3.com/tr/cl/sa2dCw3tUfDSvSBHilWzjOZxCC13as_cRpUA9o-oWoKybbFWNQTozxWUHsvfpTFcWUWwW_g9dYnRu8-nx9Q6uggu5vXWv-PLJN-EgHeO2FcwjuwOLnxhM9MJgPb4tTm-7JvXbxMMlTdYABUXAggDbe9DfXl2eKuMerXu72xX-w3tMUEcJntPOZamvIu8nQKrNH5IxFEz1eZ_UJF9w7lml40e2PKIkofECfNJrcpIPWy3EprW5CAwz5FBJs2G3-gMFD1OVzBtUI8ilXJhRDcEvozGPl-D9r1AMj2qedKLCL3sryR3uusayswo_ubgwUHRYYQTCcr-DV7WPWYsuQgd__;!!HpjksTURcA!0PZShspMqoo3uBhwibz33HwikKaNZsjw3PRgYnLk-39A23KjhyNcKY3504mBLTU6pCsKbp8MHfkadDFCaUtYBzQ6vQSU7Lt2$]
+
+30 min
+45 €
+1 h
+79 €
+2 h
+140 €
+Forfaits
+dès 59 € l’heure
+
+Le forfait illimité fait son grand retour !
+[https://urldefense.com/v3/__https://bchihcec.r.bh.d.sendibt3.com/tr/cl/HSdlnDEwn8yaJ8mZ8GGIvzNa-tBuogY92eW1pK98VcBEDgdb8eGvdNRjV3FgtP7eUF2YEewbAPyANAT4RT14jjDkVwdrDztZgkQixIZAxsI5da8y0ycSOIBPlDh5GZA9qEMxA4iYmLsk6dLQCAG5iscaiYBzmxCFThWblzplGGeXcRsU34QDY09wqSx9UbqAqp4TVwfmwZDJZap7F_daPwPunK1Pz72YdVDMNvJYUzc7-UslWYwgVeB137WWbWGYEALoC9znYg0zV8i13xALYV0e5CbW63bRkItBc6jO8mRpSah0VLy0fGstSmnzklA__;!!HpjksTURcA!0PZShspMqoo3uBhwibz33HwikKaNZsjw3PRgYnLk-39A23KjhyNcKY3504mBLTU6pCsKbp8MHfkadDFCaUtYBzQ6vYh-lKvH$]
+
+Garantie satisfaction
+[https://bchihcec.r.bh.d.sendibt3.com/im/12787242/8c52a2e89f52902eeb72c3971a8f7b5d515b32f8b4f69cf8fc6298219f375d02.png?e=jTmrNR-uqlTVZuqqs5TU6YCk4_zyuKNtTuhdL1bdN3hSRNyKZUHqPE4Zk4G2RmhvRRhPvEUAnjfhJso9tmkivmYFlfW8y_fqrXVA2CFS8GXMWL4Kb9I64m-gN3T3K-t8A_7K2osPGfHi8gCVyJ5Jk7qjqMZvANFYfg79MTtflho6gknbn3Bz0Wm3coTVJcFZCV7-J5FjX9B0Ti5r0QOeeXf85TwrfGiVJueJruCu22XvMoA6BzXMfwn3fFV_Ztr13uSsrrF-tJbB9oUFWN5mcvxdfrkuwVkzlg]
+
+Réservez en toute sérénité : notre Garantie satisfaction
+[https://urldefense.com/v3/__https://bchihcec.r.bh.d.sendibt3.com/tr/cl/kKjJ90xpaCprHjFM7gALSHpncGaCOO6ZgnFaRNfhlaTG6SL-n68YJOIJSxT-w1-Sr-8G1wiEdcP6WRcTtcG5PSc_noaJyWoInDr2gKBYuAWLJB4bYHCspuYe0qhtOcQqaEZmvzwn3vdhC0xz-zc-d6Ow_bJZ1vzOQngvfwK5zmDrkZU7kOeJxdS8xc6QL9aAD5CQmc8RPUojtNuXn1yVDBmdaJPCE2qDPniQ1EeUP6H0QmYUjQ56FKGAzMhQtDGfkmre18tuRatysuAKUGt0-OKFh9SBFXzUAgKTbowcWLSs9ybA4TDxCF7zeUZQWnfOnXU__;!!HpjksTURcA!0PZShspMqoo3uBhwibz33HwikKaNZsjw3PRgYnLk-39A23KjhyNcKY3504mBLTU6pCsKbp8MHfkadDFCaUtYBzQ6veL3NDOI$]
+prend soin de vous.
+
+Notre équipe de praticien.ne.s a hâte de vous retrouver.
+
+Vous préférez nous appeler ? Nous vous répondons au 01 88 61 61 83.
+
+Au plaisir de vous revoir très vite,
+L’équipe Massage Concept Paris
+
+Se désinscrire
+[https://urldefense.com/v3/__https://bchihcec.r.bh.d.sendibt3.com/tr/cl/HO7uCK6eureZwoblH6FapYnDm09iGsLmVE5FZOrCz9C_6CIAVUfjnaBd0yRJTrlfTm9xjCtlH1rAq0FB-LR1G6FJOIDlvxMlgszr4pbIjrWu-SSiwTiN5k6iSYhcaRe47BMd1J6WzCWxiszpWdQLkMlWc3Vrrq8ZiPHvk7Oz8o90uDDkZvixpNsKVr7Et2-OJ7NnP3Y1yOkTIPbP07DLzSd8YgV35WH-JO2sIuhyodM5vOALkJq31eQsJr-ZZOtqLMXCL8il5saddUjh2v5MzuIah07HCqW07Aqfe11a--qyKsoch-94VYlGLHHLI_sPBRQiDccfnwKdKLyMSSOVb_5zoKxY1tNvBcCo7rLfccEgT23N92qodk2JEDKLtxuQ384lCJ7M4iMyTb3W3tVJ6cW9MXVM2zjv74obz8R8RLP4tTOxa1JNMuVSpECeBq0N8Cd-iZ8GwY3DffNzWvro2uIY-vxN3y5bwMoLyKXytMA__;!!HpjksTURcA!0PZShspMqoo3uBhwibz33HwikKaNZsjw3PRgYnLk-39A23KjhyNcKY3504mBLTU6pCsKbp8MHfkadDFCaUtYBzQ6vdpetW9z$]
+
+[https://bchihcec.r.bh.d.sendibt3.com/im/12787242/3cb6cd8872a7b2804e6b73eb4b3932e837344b33b2b15406bd7f041721e39d01.jpg?e=TFkEJepq_65YK_AE-r0dleeXLQmfvCZHGjx5U31_WH0tPVjaV6106L0G74SIaFK9C0mh1DqK03QyDz9fUg6NUhg_cI1e4gHcqL0NCzdTKj5ADv37blia7BTChyNT1dCUBoBJge4tQQZwHdzej82CeqZFX2z8d5tqMoT0yWSmhvacJ_3dcNe_OLGhi0lgXDiWdURMVd0NNNn3kyLVdR0-PZdQMSv2IXyXN_Rt9Hy9OzOsn3l3RLBXUn-QO9AWuLCz] 
+** TODO MailSujet=Att fabien.prestavoine@stago.com
+*** https://outlook.office365.com/owa/?ItemID=AAMkAGFhYzUxNThhLTg3ZjQtNDljNy05ZTMwLTY4MjU0NjIwYzJjZQBGAAAAAABsHakZB8o3QLCFlUzvQxQQBwAHZ7TIQsknQrEGplOCsXH8AALfGERzAAAHZ7TIQsknQrEGplOCsXH8AArHDTWHAAA%3D&exvsurl=1&viewmodel=ReadMessageItem
+*** Body
+EXTERNAL email: Do not click on links or attachments unless you recognize the
+sender and know the content is safe.
