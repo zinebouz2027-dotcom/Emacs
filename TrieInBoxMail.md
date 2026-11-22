@@ -37,7 +37,9 @@ les ':' ne doivent pas être doublé
     "^Cordialement",
     "^<.*@.*>",
     "🟡 C1".
-    
+** Efface les lignes exactement:
+"EXTERNAL email: Do not click on links or attachments unless you recognize the",
+"sender and know the content is safe."
 ** Ecrit à la fin du fichier les transformations dans une nouvelle section niveau org-mode appelé * Output
 *** si erreur, indique clairement
 *** si ok, indique clairement
