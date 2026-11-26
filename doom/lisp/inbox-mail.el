@@ -9,8 +9,7 @@
 (defgroup fab-inbox nil "Tri de l'InboxMail." :group 'org)
 
 (defcustom fab-inbox-alltag-file
-  (expand-file-name "allTag.csv"
-                    (if (boundp 'doom-user-dir) doom-user-dir "~/.config/doom/"))
+  (expand-file-name "allTag.csv" org-directory)
   "Fichier CSV Tag;Mail;Type;"
   :type 'file)
 
