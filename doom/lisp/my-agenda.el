@@ -18,6 +18,7 @@
 
 ;;;; Réglages communs des blocs
 
+(require 'calendar)
 (defun my/agenda-date (semaines)
   "Renvoie le dimanche de la semaine courante + SEMAINES.
 Format YYYY-MM-DD."
