@@ -18,6 +18,15 @@
 
 ;;;; Réglages communs des blocs
 
+(defun my/agenda-date (semaines)
+  "Renvoie le dimanche de la semaine courante + SEMAINES.
+Format YYYY-MM-DD."
+  (let* ((jour (calendar-day-of-week (calendar-current-date)))
+         (jours (+ (- 7 jour) (* 7 semaines))))
+    (format-time-string
+     "%Y-%m-%d"
+     (time-add (current-time)
+               (days-to-time jours)))))
 (defconst my/agenda-p-std
   '((org-agenda-prefix-format "%b")
     (org-agenda-sorting-strategy '(priority-down))))
@@ -198,12 +207,13 @@ Seules comptent les actions dont ce PROJET est le parent le plus proche
                               "Projets C" '("C"))
      ;; Planifié : aujourd'hui (ou en retard), puis dans les 7 jours
      (my/agenda--bloc (concat actif "&+SCHEDULED<=\"<now>\""))
-     (my/agenda--bloc (concat actif "&+SCHEDULED<\"<+7d>\"&+SCHEDULED>\"<now>\"/!|+NEXT|+TODELEGATE"))
+     (my/agenda--bloc (concat actif (format "&+SCHEDULED<\"<%s>\"&+SCHEDULED>\"<now>\"/!|+NEXT|+TODELEGATE" (my/agenda-date 0))))
+
      ;; Échéances : aujourd'hui (ou dépassées), puis dans les 15 jours
      (my/agenda--bloc (concat actif "&+DEADLINE<=\"<today>\""))
-     (my/agenda--bloc (concat actif "&+DEADLINE>\"<today>\"&+DEADLINE<=\"<+15d>\""))
+     (my/agenda--bloc (concat actif (format "&+DEADLINE>\"<today>\"&+DEADLINE<=\"<%s>\"" (my/agenda-date 1))))
      ;; Détente planifiée dans les 7 jours
-     (my/agenda--bloc (concat detente "&+SCHEDULED<\"<+7d>\"")))))
+     (my/agenda--bloc (concat detente (format "&+SCHEDULED<\"<%s>\"" (my/agenda-date 1)))))))
 
 ;;;; Commandes d'agenda
 
@@ -225,11 +235,11 @@ Seules comptent les actions dont ce PROJET est le parent le plus proche
           (tags-todo "+PRIORITY=\"D\"&-SCHEDULED={.+}&-DEADLINE={.+}")
           ;; Planifié : aujourd'hui, puis 7 jours
           ,(my/agenda--bloc "&+SCHEDULED<=\"<today>\"/!-HABIT")
-          ,(my/agenda--bloc "&+SCHEDULED<\"<+7d>\"/!-HABIT")
-          ;; Échéances : 7 jours, 7 à 15 jours, 15 à 30 jours
-          ,(my/agenda--bloc "&+DEADLINE<\"<+7d>\"/!-HABIT")
-          ,(my/agenda--bloc "&+DEADLINE<=\"<+15d>\"&+DEADLINE>\"<+7d>\"/!-HABIT")
-          ,(my/agenda--bloc "&+DEADLINE<=\"<+30d>\"&+DEADLINE>\"<+15d>\"/!-HABIT")))
+          ,(my/agenda--bloc (format "&+SCHEDULED<=\"<%s>\"/!-HABIT" (my/agenda-date 0)))
+          ,(my/agenda--bloc (format "&+DEADLINE<=\"<%s>\"/!-HABIT" (my/agenda-date 0)))
+          ,(my/agenda--bloc (format "&+DEADLINE>\"<%s>\"&+DEADLINE<=\"<%s>\"/!-HABIT" (my/agenda-date 0)(my/agenda-date 1)))
+          ,(my/agenda--bloc (format "&+DEADLINE>\"<%s>\"&+DEADLINE<=\"<%s>\"/!-HABIT" (my/agenda-date 1)(my/agenda-date 4)))
+          ))
 
         ("ed" "Detente"
          (,@(my/agenda-detente-priority "A")
