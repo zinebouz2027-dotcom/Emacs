@@ -11,6 +11,8 @@ Contexte :
 
 Ta mission :
 1. Commence par me poser 8 à 12 questions de diagnostic avancé, une par une ou en petits blocs, pour comprendre finement mon système et mes habitudes. Ne propose pas encore de solutions.
+1.1 demande moi les fichiers
+1.2 Compare ma vision avec la réalité contenu dans mes fichiers 
 2. Ensuite, produis un audit structuré de mes pratiques GTD :
    - forces réelles ;
    - angles morts ;
