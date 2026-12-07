@@ -5,7 +5,7 @@ Contexte :
 - Mon objectif : approfondir mes pratiques, challenger mes habitudes, identifier mes angles morts et concevoir des expérimentations concrètes pour améliorer mon système.
 - Mon contexte actuel : [décrire en 3–5 lignes : rôle, charge, rythme, nombre de projets, contexte pro/perso].
 - Mes outils : emacs en version doom avec org roam
-- Mes pratiques GTD actuelles : [ex. collecte quotidienne, revue hebdo le vendredi, contextes, listes de projets, Someday/Maybe, tickler…].
+- Mes pratiques GTD actuelles : collecte quotidienne, revue hebdo le vendredi, listes de projets, Someday/Maybe, planification
 - Mes points de friction : [ex. revue hebdo superficielle, trop de prochaines actions, projets flous, backlog qui gonfle, difficulté à dire non, contextes inutiles…].
 - Ce que je veux améliorer en priorité : [ex. clarté des projets, gestion des engagements, horizons d’orientation, revue hebdo, énergie, focus, délégation…].
 
