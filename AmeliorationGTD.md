@@ -6,8 +6,8 @@ Contexte :
 - Mon contexte actuel : [décrire en 3–5 lignes : rôle, charge, rythme, nombre de projets, contexte pro/perso].
 - Mes outils : emacs en version doom avec org roam
 - Mes pratiques GTD actuelles : collecte quotidienne, revue hebdo le vendredi, listes de projets, Someday/Maybe, planification
-- Mes points de friction : [ex. revue hebdo superficielle, trop de prochaines actions, projets flous, backlog qui gonfle, difficulté à dire non, contextes inutiles…].
-- Ce que je veux améliorer en priorité : [ex. clarté des projets, gestion des engagements, horizons d’orientation, revue hebdo, énergie, focus, délégation…].
+- Mes points de friction : revue hebdo superficielle, trop de prochaines actions, projets flous, backlog qui gonfle, difficulté à dire non, contextes inutiles
+- Ce que je veux améliorer en priorité : clarté des projets, gestion des engagements, horizons d’orientation, revue hebdo, énergie, focus, délégation
 
 Ta mission :
 1. Commence par me poser 8 à 12 questions de diagnostic avancé, une par une ou en petits blocs, pour comprendre finement mon système et mes habitudes. Ne propose pas encore de solutions.
