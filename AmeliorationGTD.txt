@@ -1,0 +1,364 @@
+#+title: AuditGTD-2026-W50
+#+DATE: [2026-12-07 lun.]
+#+TODO: HABIT(h) AREA(a!) OBJECTIF(g!) TODO(t!) WAITING(w!) DELEGATED(e!) TODELEGATE(o!) NEXT(n!) PROJET(p!) SOMEDAY(s!) DONE(d!)
+#+STARTUP: overview
+
+* Synthèse
+Le système est très bon pour capturer et tracer, mais il ne remplit pas sa fonction de choix.
+Les vraies priorités (sthemE Manager V2) avancent hors du système, portées par les réunions.
+MesProjets contient surtout des projets périphériques.
+Le temps qui n'est pas passé à faire la revue est passé à outiller la revue.
+
+Phrase qui résume le diagnostic après les réponses aux questions :
+j'ai du temps, du créneau et de la lucidité ; il me manque une règle de choix appliquée
+AVANT que la journée ne choisisse pour moi (avant la messagerie, avant la nouvelle idée,
+avant une nouvelle lecture).
+
+* Sources et limites
+- Fichiers analysés : journal, journal_old, MesProjets, AClasser (x2), InBoxMail, drill,
+  PersoJournal, PersoMesProjets, PersoMesProjetsFutur, Personnes, PersoPersonnes,
+  PersoReference, PersoReferenceGeneral, ReferenceGeneral, ReferenceStago,
+  gtd-audit.el, my-capture.el, my-agenda.el, my-agenda-tag.el,
+  ReglesAuditGTD-BasicRule.md, ReglesAuditGTD-IA.md.
+- Réponses aux questions de diagnostic Q5 à Q11 données le 2026-12-07.
+- Limite : pas d'historique antérieur à juin 2026, comptages faits à la lecture des fichiers.
+
+* Chiffres de départ
+| Mesure                                       | Valeur de départ               |
+|----------------------------------------------+--------------------------------|
+| PROJET pro (y compris sous-projets)          | 19                             |
+| PROJET ayant au moins un NEXT à moi          | 5 / 19                         |
+| PROJET reposant sur WAITING/DELEGATED seuls  | environ 10                     |
+| PROJET sans action (ou SOMEDAY seul)         | 3 (timer, OpenLIS, LabComposer) |
+| NEXT pro                                     | 8, dont 4 sur outil/lecture/GTD |
+| HABIT, tous fichiers                         | plus de 70                     |
+| WeeklyReview tracées (sept. au 4 déc.)       | 5 pour environ 11 semaines     |
+| DailyReview après le 08/10                   | 0                              |
+| Temps « Mail, trie GTD » par jour            | 3 h à 7 h                      |
+
+Conclusion : la sensation de « trop de prochaines actions » ne vient pas des NEXT
+(il y en a trop peu de vraies), mais des HABIT, des délégations datées le vendredi
+et des actions enfouies dans le journal.
+
+* Forces réelles
+- [Habitude] Capture des réunions riche, datée, reliée aux personnes (points perso, CoDev, COPIL).
+- [Outil] Agendas par personne (M-a sur @XGZ, @HJL...) : l'outil GTD des agendas, il fonctionne.
+- [Outil] Coloration des projets (actif / futur / sans action) : bonne idée, à corriger (voir risques).
+- [Habitude] Lucidité : feedbacks des N-1, note du 06/11, analyse ennéagramme honnêtes et précis.
+- [Méthode] Clôture du journal TOREVIEW -> REVIEW -> DONE efficace quand elle est faite.
+
+* Angles morts
+** Le projet n°1 n'a pas de prochaine action
+PROJET Développer sthemEManagerV2 [#A] : contient une HABIT (CR, validée trois fois le 04/12),
+un SOMEDAY et un NEXT reporté au 08/01. Aucune action sur les specs à attacher à l'avenant
+Ascentry (demande « asap » de Steve), alors que le journal montre 6 h 15 sur le sujet le 23/11.
+** Les engagements sont coupés en deux
+Beaucoup de DELEGATED vivent dans les comptes rendus du journal. La revue de MesProjets ne les voit pas.
+Zombies : « leviers budget BDST » (depuis avril, reporté au 22/01), « PatchParty windows16 ».
+** L'horizon 3 bouge sans le système
+La réorganisation redécoupe le département. Le projet « Réorganisation chez AppLog » contient
+un TODO « Changer de noms ». L'AREA du sommet vise « visibilité et employabilité » ; la note du 06/11
+dit le contraire. Objectifs écrits et intention réelle se contredisent.
+** Des objectifs formulés en reconnaissance
+« Être reconnu comme compétent », « une personne qui la reconnaîtra », « être reconnu comme
+une personne de confiance », « augmenter ma crédibilité ». Objectifs sur le regard des autres,
+pas sur ce qui doit exister à la fin.
+** L'argent en mode « je m'informe »
+Pas d'OBJECTIF sur l'AREA, actions = lectures et études en [#C], conseiller rangé dans Futur.
+Ce qui avance dépend des autres (AGORA, FWU).
+** La journée pilotée par la boîte de réception
+« Mail, trie GTD » = répondre et faire le travail déclenché par le mail. Ce qui arrive en premier
+passe en premier. Les corps de mail recopiés dans Org ne sont jamais relus.
+
+* Complexité inutile
+| Élément                                     | Pourquoi c'est une complication                                                |
+|---------------------------------------------+--------------------------------------------------------------------------------|
+| 11 TodoKeywords + REVIEW, TOREVIEW, REVU    | Distinctions non tenues : DELEGATED vers Dominique, TODELEGATE vers Martin,     |
+|                                             | WAITING vers XGZ. Si le créateur des règles les mélange, elles ne servent pas. |
+| OBJECTIF obligatoire partout                | Produit du remplissage non vérifiable (« Gérer les produits »).                |
+| gtd-audit.el + BasicRule + protocole IA     | Le contrôle de la revue est plus lourd que la revue, qui n'a plus lieu.         |
+| PROJET « Refaire mes routines GTD » [#A]    | NEXT = étudier la théorie ; les routines elles-mêmes sont en SOMEDAY.          |
+| Pointage de chaque activité                 | Horloges corrompues (-71:50, 25 h, 16 h 36), aucune exploitation.              |
+| Contextes de lieu et de durée               | Quasi inutilisés ; seuls les tags-personnes travaillent.                       |
+| HABIT utilisées comme pense-bête            | Affirmations, PREP, 3Ws, charisme : c'est de la référence, pas de l'action.    |
+| PROJET avec répétiteur (DetteTechnique +3m) | HABIT déguisée en projet.                                                      |
+
+* Risques de dérive
+- [Outil] my/agenda--etats-actions compte DELEGATED et WAITING comme actifs : un projet bloqué
+  s'affiche en vert. La coloration masque précisément les projets sans NEXT à moi.
+- [Habitude] Presque toutes les relances sont datées un vendredi : le vendredi devient un mur.
+- [Habitude] Validations en rafale (dix HABIT à la même minute) : les DONE ne veulent plus rien dire.
+- [Méthode] Listes mortes : 3 coquilles dans LaboConnectivité ; « PROJET » sans engagement dans Futur
+  (forêt, bateau, Namibie) = Someday étiqueté projet.
+- [Organisation] Attentes sans fin : fil DOORS cinq mois sans escalade franche.
+
+* Écarts entre engagements et horizons
+| Horizon                 | Déclaré                                         | Soutenu par le système             | Écart                                    |
+|-------------------------+-------------------------------------------------+------------------------------------+------------------------------------------|
+| Projet de vie           | Couple, Tai Chi, amis, association, argent,     | Tai Chi, sport, dév. perso,        | Argent faible ; amis en 2027 ; asso nulle ; |
+|                         | dév. perso, triathlon, ennéagramme, anglais     | anglais : massivement              | triathlon absent                         |
+| Pro, 1 à 2 ans          | « Visibilité, employabilité »                   | Projets de présentation            | Contredit la note du 06/11               |
+| Pro, feedback N-1       | 3 priorités visibles, ajouter = enlever,        | 19 projets, aucune limite,         | Engagements de comportement non traduits |
+|                         | décider moins vite, moins de technique          | technique en direct                | en règles de choix                       |
+| Perso, argent           | Sécurité financière                             | Lectures, [#C], Futur              | Pas d'objectif, aucune décision datée    |
+
+* Réponses au diagnostic
+| Question          | Réponse                                          | Conséquence                                             |
+|-------------------+--------------------------------------------------+---------------------------------------------------------|
+| Q5 Vendredi       | Je choisis autre chose                           | Problème d'arbitrage : la weekly passe AVANT la messagerie |
+| Q6 Sources        | Moi-même ; refus : date de sortie QNG repoussée  | Le filtre à installer porte d'abord sur mes idées       |
+| Q7 Mail           | Répondre, faire le travail ; copie jamais relue  | Journée pilotée par l'inbox ; capture par lien seul     |
+| Q8 Réorganisation | Périmètre connu en partie ; hésitation ;         | Hypothèse H3 provisoire : garder mon poste et           |
+|                   | garder mon poste et mieux communiquer            | progresser en communication                             |
+| Q9 Argent         | Écrire mon allocation ; bloqué par manque d'info | Boucle d'étude : livrable = allocation v0 provisoire    |
+| Q10 Charte        | Peur de perdre le rappel quotidien               | Une seule HABIT quotidienne « lire ma charte »          |
+| Q11 Énergie       | Fin de matinée ; pauses = management informel    | Bloc 2 h existant affecté à sthemE V2 en fin de matinée |
+|                   | et santé ; bloc de 2 h régulier                  |                                                         |
+
+* Hypothèses révisées
+| Hypothèse                                   | Statut                      |
+|---------------------------------------------+-----------------------------|
+| La weekly est volée par les autres          | Tombe                       |
+| Entrée d'engagements non filtrée            | Confirmée : à la source, moi |
+| Le mail est un problème de volume           | Tombe : c'est mon travail    |
+| Horizon 3 flou                              | Confirmée, plus clair que prévu |
+| L'argent bloque par peur                    | Tombe : boucle d'étude       |
+| Les HABIT de coaching sont inutiles         | Nuancée : garder le rappel   |
+| Pas de temps pour le focus                  | Tombe : bloc 2 h mal affecté |
+| Les pauses sont du temps perdu              | Tombe : légitimes            |
+
+* Challenges
+1. Je n'ai pas besoin de « refaire mes routines GTD » : j'ai besoin de faire une weekly de 45 min,
+   quatre semaines de suite.
+2. La sophistication de l'outillage est inversement proportionnelle à l'usage de la revue :
+   gel des outils pendant l'expérience.
+3. Le protocole IA de weekly est une revue de ma revue : suspendu quatre semaines.
+4. WAITING / DELEGATED / TODELEGATE : la distinction n'apporte rien que le tag-personne n'apporte déjà.
+   Fusion à tester après l'expérience.
+5. Objectifs de reconnaissance : la question est « qu'est-ce qui doit exister fin janvier ».
+6. Mon type 9 n'a pas besoin d'une carte de drill de plus, mais de deux ou trois décisions
+   inconfortables par semaine, écrites et datées.
+
+* Axes de progression
+** Axe 1 : weekly protégée, courte, productrice de décisions
+Impact très fort / effort faible. [Habitude] + [Méthode]
+*** Problème
+5 weeklies en 11 semaines, cases toutes cochées, aucune trace de décision. Je la remplace moi-même.
+*** Hypothèse
+Une revue courte, placée avant la messagerie et produisant trois livrables écrits, tiendra.
+*** Expérience
+- Vendredi 8 h 30 à 9 h 15, avant d'ouvrir la messagerie. Rattrapage unique : lundi 8 h 30, jamais le week-end.
+- Trois livrables écrits :
+  1. projets sans NEXT à moi et décision pour chacun (NEXT, Someday ou tué) ;
+  2. les 3 priorités de la semaine suivante ;
+  3. un oui que j'aurais dû refuser ou renégocier, ou « aucun ».
+- 10 minutes de revue de progression (indicateurs ci-dessous).
+*** Indicateurs
+Weekly faite ; durée ; projets sans NEXT à moi en fin de revue ; projets tués ou passés en Someday.
+*** Signaux
+- Échec : deux weeklies manquées d'affilée -> changer le créneau, pas le contenu.
+- Sur-optimisation : plus de 75 min, ajout de cases, elisp pour l'automatiser.
+
+** Axe 2 : vider l'agenda de son bruit
+Impact fort / effort faible. [Méthode] + [Outil]
+*** Problème
+Plus de 70 HABIT, majorité d'affirmations, répétitions .+1h et .+2h, validations en rafale.
+*** Hypothèse
+Avec 12 HABIT réelles et une charte lue chaque jour, l'agenda montre les actions et les DONE redeviennent fiables.
+*** Expérience
+- Au plus 12 HABIT réellement récurrentes avec un geste observable.
+- Tout le reste dans un nœud de référence « Ma charte ».
+- Une HABIT quotidienne : « Lire ma charte et choisir la phrase du jour (2 min) ».
+- Aucune répétition inférieure à un jour.
+*** Indicateurs
+Lignes de l'agenda du jour ; validations en rafale (zéro) ; part des NEXT dans l'agenda du jour.
+*** Signaux
+- Échec : HABIT réintroduites « par sécurité ».
+- Sur-optimisation : vue d'agenda dédiée à la charte.
+
+** Axe 3 : une seule carte des engagements pro, limitée
+Impact très fort / effort moyen. [Méthode] + [Organisation]
+*** Problème
+19 projets, 5 avec un NEXT à moi, projet n°1 sans action réelle, délégations dans le journal.
+*** Hypothèse
+Avec 7 projets « Je pilote » maximum et les actions sorties du journal, je vois ce qui compte ;
+« 3 priorités visibles » devient praticable.
+*** Expérience
+- Classer les 19 projets : Je pilote (7 max) / Mon N-1 pilote (ligne de son agenda-personne) /
+  Je surveille (un WAITING) / Someday ou tué.
+- À chaque relecture de TOREVIEW, toute action de plus d'une semaine quitte le journal.
+- sthemE V2 : NEXT specs avenant Ascentry et bloc de 2 h hebdomadaire en fin de matinée.
+- Seule exception au gel : le bilan de projet ne compte que NEXT comme actif.
+*** Indicateurs
+Projets Je pilote ; part avec NEXT à moi (100 %) ; DELEGATED du journal de plus de 30 jours ;
+heures de bloc sur sthemE V2.
+*** Signaux
+- Échec : plus de 10 projets Je pilote en deux semaines sans rien avoir enlevé.
+- Sur-optimisation : réécrire tous les OBJECTIF au lieu de trier ; créer un état PILOTE.
+
+** Axe 4 : filtrer mes propres idées et reprendre la main sur la journée
+Impact fort / effort moyen. [Habitude] + [Organisation]
+*** Problème
+Mes engagements viennent surtout de moi ; la journée est pilotée par la messagerie ;
+attentes sans escalade (DOORS).
+*** Hypothèse
+« Ajouter = enlever » sur mes idées, la priorité du jour avant la messagerie et
+« deux relances = escalade ou abandon » réduisent la charge plus que toute organisation des listes.
+*** Expérience
+- Toute nouvelle idée va dans une liste SOMEDAY « Idées ». Elle ne devient PROJET qu'en weekly,
+  et seulement si un projet sort.
+- 30 min sur la priorité du jour avant d'ouvrir la messagerie.
+- Capture des mails par lien uniquement.
+- Toute attente avec deux relances sans réponse : escalade ou abandon écrit, en weekly.
+- Pendant l'expérience, ne pointer que les sessions de mail.
+*** Indicateurs
+Temps de mail par jour ; nouveaux projets par semaine ; projets sortis ; attentes de plus de 30 jours.
+*** Signaux
+- Échec : l'idée devient projet sans qu'aucun projet sorte.
+- Sur-optimisation : registre des refus avec propriétés Org ; automatisation du tri.
+
+** Axe 5 : l'argent, de « m'informer » à « décider »
+Impact fort (perso) / effort faible. [Habitude]
+*** Problème
+Pas d'objectif, lectures en guise d'actions, allocation jamais écrite, échéances de fin d'année sans vue d'ensemble.
+*** Hypothèse
+Une allocation est une décision dans l'incertitude ; un rendez-vous fixe qui produit une décision
+débloque mieux qu'une nouvelle étude.
+*** Expérience
+- Rendez-vous finance hebdomadaire de 45 min, le dimanche, lecture interdite, une décision ou une action en sortie.
+- Premier livrable : allocation v0, une demi-page, provisoire, avec date de révision.
+- Vérifier les échéances avant le 31/12 (PERCO, versements, FWU).
+- Décider avant le 31/12 : conseiller cette année ou non.
+- TODO d'étude (ETF, Dalio, AllWeather, Gave) passés en SOMEDAY.
+*** Indicateurs
+Décisions par semaine ; éléments argent ouverts depuis plus de 60 jours ; échéances de fin d'année traitées.
+*** Signaux
+- Échec : le créneau devient de la lecture.
+- Sur-optimisation : tableau de bord ou backtest avant la première décision.
+
+* Horizon 3 provisoire
+Hypothèse à tester six mois : « Je garde mon rôle de directeur opérationnel et je progresse en communication. »
+Les projets de présentation (BDST, IA, dette technique) deviennent des terrains d'entraînement à la communication.
+L'OBJECTIF « visibilité et employabilité » est réécrit dans ce sens en semaine 3.
+
+* Règles pendant l'expérience
+- Gel des outils : aucune nouvelle ligne d'elisp, aucune nouvelle règle, aucun nouvel état.
+  Seule exception : correction du bilan de projet (Axe 3).
+- Protocole IA de weekly suspendu jusqu'au bilan.
+- Pas de messagerie avant 30 min sur la priorité du jour.
+- Aucune idée ne devient projet hors weekly.
+
+* Calendrier
+| Semaine          | Contenu                                                                 |
+|------------------+-------------------------------------------------------------------------|
+| S50 (7-13 déc.)  | Cadre : charte, classement des projets, NEXT sthemE V2, weekly n°1, finance n°1 |
+| S51 (14-20 déc.) | Faire tourner : règle messagerie, bloc sthemE V2, weekly n°2, finance n°2 |
+| S52-S53          | Pause (Noël). Mini-revue de 15 min le 4 janvier                         |
+| S02 (4-10 janv.) | Weekly n°3 allongée d'une heure : session Horizon 3                     |
+| S03 (11-17 janv.)| Weekly n°4 et bilan : garder / ajuster / abandonner, décision sur le gel |
+
+* Revue de progression hebdomadaire
+| Indicateur                           | Départ                | Cible à 4 semaines |
+|--------------------------------------+-----------------------+--------------------|
+| Weekly faite                         | 5 sur 11 semaines     | 4 sur 4            |
+| Projets Je pilote avec NEXT à moi    | 5 / 19                | 7 / 7              |
+| HABIT actives                        | plus de 70            | 12 au maximum      |
+| Temps de mail par jour               | 3 à 7 h               | moins de 2 h       |
+| Attentes de plus de 30 jours         | à mesurer en S50      | 0 sans décision    |
+| Décisions financières par semaine    | environ 0             | 1                  |
+
+* Questions de méta-réflexion
+Une ou deux par weekly, pas toutes.
+1. Qu'ai-je évité cette semaine, et mon système m'a-t-il aidé à ne pas le voir ?
+2. Ai-je travaillé sur mon système plutôt que dans mon travail ? Combien de temps ?
+3. Quel oui aurais-je dû refuser ou renégocier, et qu'est-ce qui m'en a empêché ?
+4. Quelle décision ai-je repoussée en la transformant en étude ou en lecture ?
+5. Qu'est-ce qui s'est bien passé que mon système n'a pas montré ?
+6. Si je n'avais droit qu'à trois projets le mois prochain, lesquels ?
+7. Quelle règle de mon système pourrais-je supprimer sans rien perdre ?
+
+* Plan d'action GTD
+** PROJET [#A] Tenir une weekly courte quatre semaines de suite :@T:
+DEADLINE: <2027-01-15 ven.>
+*** OBJECTIF
+Quatre weeklies faites (S50, S51, S02, S03), chacune avec ses trois livrables écrits et ses indicateurs.
+*** NEXT Poser dans Outlook la weekly récurrente du vendredi 8 h 30 à 9 h 15
+*** NEXT Écrire dans ReferenceGeneral, nœud GTD, le format court : trois livrables et six indicateurs
+*** NEXT Faire la mini-revue de relance de 15 min
+SCHEDULED: <2027-01-04 lun.>
+*** HABIT Faire la weekly courte avant d'ouvrir la messagerie
+SCHEDULED: <2026-12-11 ven. 08:30 +1w>
+
+** PROJET [#A] Vider l'agenda de son bruit (HABIT vers Ma charte) :@P:
+DEADLINE: <2026-12-18 ven.>
+*** OBJECTIF
+Au plus 12 HABIT actives plus la HABIT de lecture de la charte, aucune répétition inférieure à un jour,
+aucune validation en rafale pendant deux semaines.
+*** NEXT Créer le nœud « Ma charte » dans PersoReference
+*** NEXT Déplacer dans Ma charte les HABIT de coaching (ConnaissanceMoi, Organisation, HabitudeTravail)
+*** NEXT Supprimer les répétitions .+1h et .+2h
+*** NEXT Choisir les 12 HABIT réelles à garder
+*** HABIT Lire ma charte et choisir la phrase du jour (2 min)
+SCHEDULED: <2026-12-08 mar. .+1d>
+
+** PROJET [#A] Une seule carte des engagements pro, limitée à 7 projets pilotés :@T:
+DEADLINE: <2027-01-15 ven.>
+*** OBJECTIF
+Au plus 7 projets « Je pilote » dans MesProjets, chacun avec un NEXT à moi,
+et aucun DELEGATED de plus de 30 jours resté dans le journal.
+*** NEXT Classer les 19 projets : Je pilote / Mon N-1 pilote / Je surveille / Someday ou tué
+*** NEXT Ajouter au PROJET Développer sthemEManagerV2 le NEXT « Bloquer 2 h avec Steve pour lister les specs à attacher à l'avenant Ascentry » :@SteveBOUNICHOU:
+*** NEXT Sortir du journal les DELEGATED de plus de 30 jours vers leur projet ou le nœud de la personne
+*** NEXT Requalifier les états incohérents (DELEGATED vers Dominique, TODELEGATE vers Martin, WAITING vers XGZ)
+*** NEXT Corriger my/agenda--bilan-projet pour que seul NEXT compte comme actif
+*** HABIT Bloc de 2 h sur sthemE V2 en fin de matinée
+SCHEDULED: <2026-12-09 mer. 10:30 +1w>
+
+** PROJET [#B] Filtrer mes idées et reprendre la main sur la journée :@T:
+DEADLINE: <2027-01-15 ven.>
+*** OBJECTIF
+Aucun nouveau PROJET créé sans qu'un projet sorte, temps de mail inférieur à 2 h par jour,
+et aucune attente de plus de 30 jours sans décision.
+*** NEXT Créer dans MesProjets la liste SOMEDAY « Idées »
+*** NEXT Compter les attentes (WAITING et DELEGATED) de plus de 30 jours, tous fichiers
+*** NEXT Arrêter le pointage, sauf les sessions de mail, jusqu'au bilan
+*** HABIT Travailler 30 min sur la priorité du jour avant d'ouvrir la messagerie
+SCHEDULED: <2026-12-08 mar. 08:30 +1d>
+
+** PROJET [#A] Écrire mon allocation v0 et traiter la fin d'année :@P:
+DEADLINE: <2026-12-20 dim.>
+*** OBJECTIF
+Une allocation v0 écrite en une demi-page, explicitement provisoire, avec une date de révision ;
+les échéances financières d'avant le 31/12 vérifiées ; la décision « conseiller cette année ou non » prise.
+*** NEXT Lister les échéances financières avant le 31/12 (PERCO, versements, FWU)
+*** NEXT Écrire l'OBJECTIF de l'AREA Gestion de mon argent
+*** NEXT Écrire l'allocation v0 pendant le rendez-vous finance
+*** NEXT Décider : conseiller en patrimoine cette année ou non
+*** NEXT Passer en SOMEDAY les TODO d'étude (ETF, Dalio, AllWeather, Gave)
+*** HABIT Rendez-vous finance de 45 min, une décision en sortie, lecture interdite
+SCHEDULED: <2026-12-13 dim. 10:00 +1w>
+
+** PROJET [#B] Formuler mon horizon 3 provisoire :@T:
+DEADLINE: <2027-01-08 ven.>
+*** OBJECTIF
+Hypothèse d'horizon 3 écrite et valable six mois, OBJECTIF de l'AREA Développement professionnel réécrit,
+projets de « reconnaissance » reformulés ou fermés.
+*** NEXT Faire la session Horizon 3 pendant la weekly allongée
+SCHEDULED: <2027-01-08 ven. 08:30>
+*** SOMEDAY Revoir l'hypothèse d'horizon 3 à l'été 2027
+
+** PROJET [#B] Sortir les mots de passe en clair de mes fichiers Org :@P:
+DEADLINE: <2026-12-31 jeu.>
+*** OBJECTIF
+Plus aucun identifiant ni mot de passe en clair dans les fichiers Org synchronisés ou sauvegardés.
+*** NEXT Lister les nœuds contenant des identifiants (PersoReference, ReferenceStago, ReferenceGeneral)
+*** NEXT Les déplacer dans un gestionnaire de mots de passe ou les chiffrer avec org-crypt
+
+** PROJET [#B] Faire le bilan de l'expérience et décider du gel des outils :@T:
+DEADLINE: <2027-01-15 ven.>
+*** OBJECTIF
+Pour chaque axe, une décision écrite (garder, ajuster ou abandonner), et une décision explicite
+sur la levée du gel des outils et du protocole IA.
+*** NEXT Noter dans le nœud GTD de ReferenceGeneral la déclaration du gel des outils et la suspension du protocole IA
+*** NEXT Faire le bilan par axe avec les indicateurs
+SCHEDULED: <2027-01-15 ven. 08:30>
