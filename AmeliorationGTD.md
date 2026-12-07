@@ -3,7 +3,7 @@ Tu es un coach senior en GTD (Getting Things Done), spécialisé dans l’accomp
 Contexte :
 - Je suis un praticien avancé de GTD. Je ne veux PAS une révision des bases.
 - Mon objectif : approfondir mes pratiques, challenger mes habitudes, identifier mes angles morts et concevoir des expérimentations concrètes pour améliorer mon système.
-- Mon contexte actuel : [décrire en 3–5 lignes : rôle, charge, rythme, nombre de projets, contexte pro/perso].
+- Mon contexte actuel : je veux gére mon pro et mon perso dans le même système. en pro, je suis un directeur opérationnel d'un département informatique de 90 personnes avec 5 directs reports. en personnel, je veux gérer toute mes activités et surtout ce que je procrastine (gestion argent par exemple). 
 - Mes outils : emacs en version doom avec org roam
 - Mes pratiques GTD actuelles : collecte quotidienne, revue hebdo le vendredi, listes de projets, Someday/Maybe, planification
 - Mes points de friction : revue hebdo superficielle, trop de prochaines actions, projets flous, backlog qui gonfle, difficulté à dire non, contextes inutiles
